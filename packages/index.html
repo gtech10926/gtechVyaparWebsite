@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <title>Website Packages for Businesses | G-Tech</title>
-  <meta name="description" content="Compare G-Tech's Starter, Professional and Business Pro website packages: premium responsive design, WhatsApp and booking integrations, admin dashboards and 3 months of free maintenance.">
+  <meta name="description" content="New Year offer: 50% off every G-Tech website package. Basic Website ₹9,999, Professional Website ₹19,999 and Business Pro ₹49,999, with responsive design, booking forms, admin dashboards and free maintenance after launch.">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="G-Tech by GurjantTech">
   <meta property="og:title" content="Website Packages for Businesses | G-Tech">
-  <meta property="og:description" content="Starter, Professional and Business Pro website packages, each with 3 months of free maintenance.">
+  <meta property="og:description" content="New Year offer, 50% off: Basic ₹9,999, Professional ₹19,999 and Business Pro ₹49,999 website packages, with free maintenance after launch.">
   <meta property="og:url" content="https://gurjanttech.github.io/packages/">
   <meta property="og:image" content="https://gurjanttech.github.io/og-image-v3.png">
   <meta property="og:image:secure_url" content="https://gurjanttech.github.io/og-image-v3.png">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="G-Tech: websites, Android and iOS apps and SaaS built for your business">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Website Packages for Businesses | G-Tech">
-  <meta name="twitter:description" content="Starter, Professional and Business Pro website packages, each with 3 months of free maintenance.">
+  <meta name="twitter:description" content="New Year offer, 50% off: Basic ₹9,999, Professional ₹19,999 and Business Pro ₹49,999 website packages, with free maintenance after launch.">
   <meta name="twitter:image" content="https://gurjanttech.github.io/og-image-v3.png">
   <link rel="canonical" href="https://gurjanttech.github.io/packages/">
 
@@ -120,6 +120,13 @@
     .pkg-code{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
     .pkg h3{font-size:24px;font-weight:800;margin:6px 0 6px}
     .pkg-aud{font-size:15px;margin-bottom:20px}
+    .pkg-price{display:flex;align-items:baseline;gap:8px;margin:-6px 0 20px}
+    .pkg-price b{font-size:34px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .pkg-price s{font-size:17px;color:var(--muted);font-weight:600}
+    .pkg-offer{align-self:flex-start;background:#fef3c7;color:#a16207;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+    .offer-banner{display:inline-block;background:#fef3c7;color:#a16207;font-weight:700;font-size:14.5px;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+    .offer-banner[hidden]{display:none}
+    .pkg-price span{font-size:14px;color:var(--muted);font-weight:500}
     .pkg-all{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:10px}
     .pkg-list{list-style:none;display:grid;gap:9px;font-size:14.5px;color:var(--ink-2);margin-bottom:24px}
     .pkg-list li{display:flex;gap:10px;align-items:flex-start}
@@ -232,9 +239,10 @@
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
+      <p class="offer-banner" data-offer-banner hidden></p><br>
       <span class="kicker">Website Packages</span>
       <h1 id="hero-title">A premium website, <span>sized for your business.</span></h1>
-      <p class="lead">Three clear packages, from a polished starter site to a complete booking and management system, each with <span data-free>3 months</span> of free maintenance.</p>
+      <p class="lead">Three clear packages, from an affordable starter site to a complete booking and management system, with <span data-free>up to 3 months</span> of free maintenance.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#compare">Compare packages <span aria-hidden="true">↓</span></a>
         <a class="btn btn-outline" href="../#contact" data-wa="">Talk to us</a>
@@ -264,7 +272,7 @@
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
         <table class="cmp" data-pkg-table></table>
       </div>
-      <p class="foot-note" data-text="comparisonFootnote">*Business Pro page count is scoped to your requirements.</p>
+      <p class="foot-note" data-text="comparisonFootnote">Domain, hosting and third-party services are billed separately unless agreed otherwise.</p>
     </div>
   </section>
 
@@ -273,7 +281,7 @@
     <div class="wrap">
       <div class="head reveal">
         <span class="kicker">Maintenance &amp; support</span>
-        <h2 id="maint-title"><span data-free>3 months</span> free, then a simple <span data-period>month</span>ly plan</h2>
+        <h2 id="maint-title">Free after launch, then a simple <span data-period>month</span>ly plan</h2>
         <p>Every package includes free maintenance after launch. After that, keep your website healthy and secure with a fixed fee.</p>
       </div>
       <div class="mgrid" data-pkg-maint></div>
@@ -299,7 +307,7 @@
         <li class="step reveal"><h3>Consultation</h3><p>We learn about your business and customers, and help you pick the right package.</p></li>
         <li class="step reveal"><h3>Design</h3><p>We design your pages around your brand and share them with you for approval.</p></li>
         <li class="step reveal"><h3>Development &amp; review</h3><p>We build your website, test it on real devices and refine it with your feedback.</p></li>
-        <li class="step reveal"><h3>Launch &amp; <span data-free>3 months</span> free maintenance</h3><p>We take your site live and look after it, free for the first <span data-free>3 months</span>.</p></li>
+        <li class="step reveal"><h3>Launch &amp; free maintenance</h3><p>We take your site live and look after it, free for <span data-free>up to 3 months</span> depending on your package.</p></li>
       </ol>
     </div>
   </section>
@@ -313,10 +321,10 @@
       </div>
       <div class="faq reveal">
         <details><summary>How long does a website take?</summary><p>It depends on scope: the number of pages, the features you need and how quickly content is ready. After our consultation we'll give you a clear timeline for your project.</p></details>
-        <details><summary>Can I upgrade my package later?</summary><p>Yes. You can start with Starter or Professional and move up as your business grows. We'll build on what you already have rather than starting over.</p></details>
+        <details><summary>Can I upgrade my package later?</summary><p>Yes. You can start with Basic or Professional and move up as your business grows. We'll build on what you already have rather than starting over.</p></details>
         <details><summary>What does maintenance cover?</summary><p>Bug fixes for delivered features, security and dependency updates, basic technical support, availability checks and routine backups where supported. New features, pages, integrations and redesigns are quoted separately. <a href="#maintenance" style="color:var(--brand);font-weight:600">See full details</a>.</p></details>
         <details><summary>Are domain and hosting included?</summary><p>Domain, hosting, business email and third-party services such as SMS, email or payment providers are billed separately unless agreed otherwise. We're happy to set them up for you.</p></details>
-        <details><summary>Will I be able to update content myself?</summary><p>Professional includes content management options, and Business Pro adds a full admin dashboard to manage services, pricing, bookings and customers. On Starter, we make content updates for you.</p></details>
+        <details><summary>Will I be able to update content myself?</summary><p>Business Pro includes an admin dashboard to manage customers, bookings and available dates. On Basic and Professional, we make content updates for you.</p></details>
       </div>
     </div>
   </section>

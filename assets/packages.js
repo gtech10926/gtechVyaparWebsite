@@ -6,8 +6,18 @@
   const C = D.contact, M = D.maintenance;
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fee = p => `${M.currency}${p.maintenanceFee.toLocaleString("en-IN")}/${M.period}`;
-  const free = `${M.freeMonths} month${M.freeMonths === 1 ? "" : "s"}`;
+  const money = n => `${M.currency}${n.toLocaleString("en-IN")}`;
+  const fee = p => `${money(p.maintenanceFee)}/${M.period}`;
+  const months = n => `${n} month${n === 1 ? "" : "s"}`;
+  const free = p => months(p.freeMonths);
+  const O = D.offer && D.offer.percent > 0 ? D.offer : null;
+  // The price charged is always p.price; during an offer a higher "was" price is shown crossed out,
+  // so that p.price is O.percent off it (rounded up to end in 999, e.g. 9,999 -> 19,999).
+  const offerPrice = p => p.price;
+  const wasPrice = p => Math.ceil((p.price * 100 / (100 - O.percent) + 1) / 1000) * 1000 - 1;
+  const offerTag = O ? `${O.label}: ${O.percent}% off` : "";
+  const maxFree = Math.max(...D.packages.map(p => p.freeMonths));
+  const freeAll = D.packages.every(p => p.freeMonths === maxFree) ? months(maxFree) : `up to ${months(maxFree)}`;
 
   // WhatsApp link (falls back to email while no number is configured)
   const contactHref = msg => C.whatsapp
@@ -23,8 +33,15 @@
   });
   document.querySelectorAll("[data-email]").forEach(a => { a.href = `mailto:${C.email}`; if (!a.textContent.trim()) a.textContent = C.email; });
 
+  // Offer banners: <p data-offer-banner hidden> shows only while an offer is running
+  document.querySelectorAll("[data-offer-banner]").forEach(el => {
+    if (!O) return;
+    el.textContent = `🎉 ${O.label}: ${O.percent}% off every website package`;
+    el.hidden = false;
+  });
+
   // Maintenance wording placeholders
-  document.querySelectorAll("[data-free]").forEach(el => { el.textContent = free; });
+  document.querySelectorAll("[data-free]").forEach(el => { el.textContent = freeAll; });
   document.querySelectorAll("[data-period]").forEach(el => { el.textContent = M.period; });
   document.querySelectorAll("[data-text]").forEach(el => { const v = D[el.dataset.text] ?? M[el.dataset.text]; if (v) el.textContent = v; });
 
@@ -37,10 +54,12 @@
         <span class="pkg-code">${esc(p.code)}</span>
         <h3 id="pkg-${esc(p.id)}-name">${esc(p.name)}</h3>
         <p class="pkg-aud">${esc(p.audience)}</p>
+        ${O ? `<span class="pkg-offer">${esc(offerTag)}</span>` : ""}
+        <p class="pkg-price"><b>${esc(money(offerPrice(p)))}</b>${O ? `<s aria-label="Regular price ${esc(money(wasPrice(p)))}">${esc(money(wasPrice(p)))}</s>` : ""}<span>one-time</span></p>
         ${p.everythingIn ? `<p class="pkg-all">Everything in ${esc(p.everythingIn)}, plus:</p>` : ""}
         <ul class="pkg-list">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <div class="pkg-maint">
-          <strong>${free} free maintenance</strong>
+          <strong>${esc(free(p))} free maintenance</strong>
           <span>Then ${esc(fee(p))}</span>
           <a href="#maintenance">What's covered →</a>
         </div>
@@ -58,8 +77,8 @@
     const cell = v => v === true ? '<span class="yes" role="img" aria-label="Included">✓</span>'
       : v === false ? '<span class="no" role="img" aria-label="Not included">–</span>'
       : esc(v);
-    const rows = D.comparison.concat([
-      { feature: "Free maintenance", values: D.packages.map(() => free) },
+    const rows = [{ feature: "Price (one-time)", values: D.packages.map(p => O ? `${money(offerPrice(p))} (was ${money(wasPrice(p))})` : money(p.price)) }].concat(D.comparison, [
+      { feature: "Free maintenance", values: D.packages.map(free) },
       { feature: "Maintenance after free period", values: D.packages.map(fee) }
     ]);
     table.innerHTML = `
@@ -75,7 +94,7 @@
       <div class="mcard reveal${p.featured ? " featured" : ""}">
         <small>${esc(p.code)}</small>
         <h3>${esc(p.name)}</h3>
-        <p><b>${free} free</b> <span aria-hidden="true">→</span><span class="sr-only">, </span> then <b>${esc(fee(p))}</b></p>
+        <p><b>${esc(free(p))} free</b> <span aria-hidden="true">→</span><span class="sr-only">, </span> then <b>${esc(fee(p))}</b></p>
       </div>`).join("");
   }
   document.querySelectorAll("[data-maint-list]").forEach(ul => {
@@ -92,6 +111,8 @@
         <small>${esc(p.code)}</small>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.audience)}</p>
+        ${O ? `<span class="pk-offer">${esc(offerTag)}</span>` : ""}
+        <p class="pk-price"><b>${esc(money(offerPrice(p)))}</b>${O ? `<s>${esc(money(wasPrice(p)))}</s> ` : ""}one-time</p>
         <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
         <a href="${esc(base)}#pkg-${esc(p.id)}" aria-label="View details of ${esc(p.name)}">View details →</a>
       </article>`).join("");

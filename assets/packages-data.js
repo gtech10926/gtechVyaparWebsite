@@ -2,7 +2,7 @@
  * G-Tech website packages: the single source of truth.
  * Edit names, features, comparison rows, maintenance terms and contact details here.
  * The packages page (/packages/) and the homepage "Our Packages" section render from this file.
- * Do not add package prices here; only maintenance fees are shown on the site.
+ * Prices are one-time build fees in INR; maintenance fees are per period after each package's free months.
  */
 window.GTECH_PACKAGES = {
   contact: {
@@ -15,8 +15,15 @@ window.GTECH_PACKAGES = {
   },
 
 
+  // Offer shown on the one-time website price (not on maintenance). The price charged stays "price";
+  // a crossed-out "was" price is shown so that "price" is this percent off it.
+  // Set percent to 0 (or delete this block) to hide the offer.
+  offer: {
+    label: "New Year offer",
+    percent: 50
+  },
+
   maintenance: {
-    freeMonths: 3,
     period: "month", // "month" or "year": updates all maintenance wording
     currency: "₹",
     included: [
@@ -48,24 +55,25 @@ window.GTECH_PACKAGES = {
     {
       id: "starter",
       code: "Package A",
-      name: "Starter Website",
-      short: "Starter",
-      audience: "For individuals and small businesses",
-      ribbon: "",
+      name: "Basic Website",
+      short: "Basic",
+      price: 9999,
+      audience: "Affordable entry package for individuals and small businesses",
+      ribbon: "Affordable entry",
       featured: false,
       everythingIn: "",
       features: [
-        "Up to 5 website pages",
-        "Premium responsive design",
-        "Home, About, Services, Gallery and Contact",
-        "WhatsApp integration",
-        "Contact / enquiry form",
-        "Social media integration",
-        "Google Maps integration",
-        "Basic SEO setup",
-        "Mobile, tablet and desktop support"
+        "Up to 5 sections/pages",
+        "Mobile responsive design",
+        "About and Services",
+        "Gallery",
+        "Contact form",
+        "WhatsApp button",
+        "Social media links",
+        "Basic SEO"
       ],
-      highlights: ["Up to 5 pages", "WhatsApp & Google Maps", "Contact / enquiry form", "Basic SEO setup"],
+      highlights: ["Up to 5 sections/pages", "Gallery & contact form", "WhatsApp & social links", "Basic SEO"],
+      freeMonths: 1,
       maintenanceFee: 999
     },
     {
@@ -73,73 +81,70 @@ window.GTECH_PACKAGES = {
       code: "Package B",
       name: "Professional Website",
       short: "Professional",
+      price: 19999,
       audience: "For growing businesses and professionals",
       ribbon: "Most popular",
       featured: true,
-      everythingIn: "Starter",
+      everythingIn: "Basic",
       features: [
         "Up to 10 pages",
-        "Premium custom UI/UX",
-        "Advanced portfolio and gallery",
-        "Service categories and pricing",
-        "Booking / enquiry functionality",
-        "Testimonials and reviews section",
-        "Blog or updates section",
-        "Advanced SEO setup",
-        "Performance optimisation",
-        "Content management options"
+        "Premium custom design",
+        "Advanced portfolio/gallery",
+        "Services and pricing",
+        "Booking/enquiry form",
+        "Testimonials",
+        "Instagram integration",
+        "SEO optimisation"
       ],
-      highlights: ["Up to 10 pages", "Custom UI/UX & advanced gallery", "Booking / enquiry functionality", "Advanced SEO setup"],
-      maintenanceFee: 2999
+      highlights: ["Up to 10 pages", "Premium custom design", "Booking/enquiry form", "Instagram integration & SEO"],
+      freeMonths: 3,
+      maintenanceFee: 1999
     },
     {
       id: "business",
       code: "Package C",
       name: "Business Pro",
       short: "Business Pro",
+      price: 49999,
       audience: "For businesses needing complete digital management",
-      ribbon: "Advanced solution",
+      ribbon: "",
       featured: false,
       everythingIn: "Professional",
       features: [
-        "Custom admin dashboard",
-        "Backend and database integration",
+        "Admin dashboard",
+        "Backend and database",
         "Customer management",
-        "Advanced appointment / booking system",
-        "Available and booked date management",
-        "Service and pricing management",
-        "Booking and enquiry tracking",
+        "Booking management",
+        "Available/booked dates",
         "User authentication",
-        "Email notifications",
-        "Custom business workflows",
-        "Reports and analytics dashboard"
+        "Reports and analytics"
       ],
-      highlights: ["Custom admin dashboard", "Live booking calendar", "Customer management", "Reports & analytics"],
+      highlights: ["Admin dashboard", "Customer & booking management", "User authentication", "Reports & analytics"],
+      freeMonths: 3,
       maintenanceFee: 4999
     }
   ],
 
   // Comparison table. Values are in package order: true = included, false = not included, text = shown as-is.
-  // The two maintenance rows are added automatically from the package data above.
+  // The price row and the two maintenance rows are added automatically from the package data above.
   comparison: [
-    { feature: "Pages", values: ["Up to 5", "Up to 10", "Unlimited*"] },
-    { feature: "Premium responsive design", values: [true, true, true] },
-    { feature: "WhatsApp, Maps & social integration", values: [true, true, true] },
-    { feature: "Contact / enquiry form", values: [true, true, true] },
-    { feature: "SEO setup", values: ["Basic", "Advanced", "Advanced"] },
-    { feature: "Service categories & pricing", values: [false, true, true] },
-    { feature: "Advanced gallery with filters & lightbox", values: [false, true, true] },
-    { feature: "Team / experts profiles", values: [false, true, true] },
-    { feature: "Offers & packages", values: [false, true, true] },
-    { feature: "Testimonials & reviews", values: [false, true, true] },
-    { feature: "Blog / updates", values: [false, true, true] },
-    { feature: "Online booking", values: [false, "Enquiry form", "Live calendar"] },
-    { feature: "Admin dashboard & login", values: [false, false, true] },
+    { feature: "Pages", values: ["Up to 5", "Up to 10", "Up to 10"] },
+    { feature: "Design", values: ["Mobile responsive", "Premium custom", "Premium custom"] },
+    { feature: "About & Services", values: [true, true, true] },
+    { feature: "Gallery", values: ["Standard", "Advanced portfolio", "Advanced portfolio"] },
+    { feature: "Form", values: ["Contact form", "Booking / enquiry", "Booking / enquiry"] },
+    { feature: "WhatsApp button & social links", values: [true, true, true] },
+    { feature: "SEO", values: ["Basic", "Optimised", "Optimised"] },
+    { feature: "Services & pricing", values: [false, true, true] },
+    { feature: "Testimonials", values: [false, true, true] },
+    { feature: "Instagram integration", values: [false, true, true] },
+    { feature: "Admin dashboard", values: [false, false, true] },
+    { feature: "Backend & database", values: [false, false, true] },
     { feature: "Customer management", values: [false, false, true] },
-    { feature: "Date / slot availability management", values: [false, false, true] },
-    { feature: "Service & pricing management", values: [false, false, true] },
-    { feature: "Email notifications", values: [false, false, true] },
+    { feature: "Booking management", values: [false, false, true] },
+    { feature: "Available / booked dates", values: [false, false, true] },
+    { feature: "User authentication", values: [false, false, true] },
     { feature: "Reports & analytics", values: [false, false, true] }
   ],
-  comparisonFootnote: "*Business Pro page count is scoped to your requirements."
+  comparisonFootnote: "Domain, hosting and third-party services are billed separately unless agreed otherwise."
 };
