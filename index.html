@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>G-Tech — Websites, Mobile Apps &amp; SaaS for Your Business</title>
-  <meta name="description" content="G-Tech builds professional websites, Android &amp; iOS apps and SaaS products for businesses of every kind. Share your requirement — we design around your users and deliver.">
+  <title>GtechVyapar — Websites, Mobile Apps &amp; SaaS for Your Business</title>
+  <meta name="description" content="GtechVyapar builds professional websites, Android &amp; iOS apps and SaaS products for businesses of every kind. Share your requirement — we design around your users and deliver.">
 
   <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) — keep near the top -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="G-Tech by GurjantTech">
-  <meta property="og:title" content="G-Tech — Websites, Mobile Apps &amp; SaaS for Your Business">
+  <meta property="og:site_name" content="GtechVyapar">
+  <meta property="og:title" content="GtechVyapar — Websites, Mobile Apps &amp; SaaS for Your Business">
   <meta property="og:description" content="Tell us your requirement. We build websites, Android &amp; iOS apps and SaaS products designed around your users.">
-  <meta property="og:url" content="https://gurjanttech.github.io/">
-  <meta property="og:image" content="https://gurjanttech.github.io/og-image-v3.png">
-  <meta property="og:image:secure_url" content="https://gurjanttech.github.io/og-image-v3.png">
+  <meta property="og:url" content="https://gtechvyapar.in/">
+  <meta property="og:image" content="https://gtechvyapar.in/og-image-v3.png">
+  <meta property="og:image:secure_url" content="https://gtechvyapar.in/og-image-v3.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="G-Tech: websites, Android and iOS apps and SaaS built for your business">
+  <meta property="og:image:alt" content="GtechVyapar: websites, Android and iOS apps and SaaS built for your business">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="G-Tech — Websites, Mobile Apps &amp; SaaS for Your Business">
+  <meta name="twitter:title" content="GtechVyapar — Websites, Mobile Apps &amp; SaaS for Your Business">
   <meta name="twitter:description" content="Tell us your requirement. We build websites, Android &amp; iOS apps and SaaS products designed around your users.">
-  <meta name="twitter:image" content="https://gurjanttech.github.io/og-image-v3.png">
-  <link rel="canonical" href="https://gurjanttech.github.io/">
+  <meta name="twitter:image" content="https://gtechvyapar.in/og-image-v3.png">
+  <link rel="canonical" href="https://gtechvyapar.in/">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
@@ -105,6 +105,10 @@
     .phone{position:absolute;left:6%;bottom:-14px;width:150px;height:300px;border-radius:26px;background:var(--ink);padding:8px;box-shadow:var(--shadow-lg)}
     .phone-screen{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#1c1917}
     .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .phone-screen.rot img{position:absolute;inset:0}
+    .rot img{opacity:0;transition:opacity .8s ease}
+    .rot img.on{opacity:1}
+    @media (prefers-reduced-motion: reduce){.rot img{transition:none}}
     .phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:44px;height:11px;border-radius:8px;background:var(--ink);z-index:2}
 
     /* Live iframe preview */
@@ -449,9 +453,9 @@
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#" aria-label="G-Tech home">
+    <a class="brand" href="#" aria-label="GtechVyapar home">
       <span class="logo">G</span>
-      <span>G-Tech<small>by GurjantTech</small></span>
+      <span>GtechVyapar<small>Websites &amp; Apps for Your Business</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav id="nav" aria-label="Main navigation">
@@ -486,14 +490,29 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="stack">
           <div class="mock m1">
-            <div class="bar"><i></i><i></i><i></i><span>photography-studio.site</span></div>
-            <div class="frame"><div class="ph">Loading preview…</div><iframe data-src="https://gtech10926.github.io/photographyWebsiteSample/" title="Photography website preview" tabindex="-1" loading="lazy"></iframe></div>
+            <div class="bar"><i></i><i></i><i></i><span class="rot-url">photography-studio.site</span></div>
+            <div class="frame rot">
+              <img class="on" src="assets/photography-desktop.jpg" alt="" decoding="async">
+              <img src="assets/salon-desktop.jpg" alt="" decoding="async">
+              <img src="assets/restaurant-desktop.jpg" alt="" decoding="async">
+              <img src="assets/gymflow-dashboard.jpg" alt="" decoding="async">
+            </div>
           </div>
           <div class="mock m2">
-            <div class="bar"><i></i><i></i><i></i><span>gymflow.app/dashboard</span></div>
-            <div class="frame"><img src="assets/gymflow-dashboard.jpg" alt="" loading="lazy"></div>
+            <div class="bar"><i></i><i></i><i></i><span class="rot-url">photography-studio.site/portfolio</span></div>
+            <div class="frame rot">
+              <img class="on" src="assets/photography-gallery.jpg" alt="" decoding="async">
+              <img src="assets/salon-services.jpg" alt="" decoding="async">
+              <img src="assets/restaurant-dishes.jpg" alt="" decoding="async">
+              <img src="assets/gym-attendance.jpg" alt="" decoding="async">
+            </div>
           </div>
-          <div class="phone"><div class="phone-screen"><img id="phoneShot" src="assets/photography-mobile.jpg" alt="Photography website on mobile" decoding="async"></div></div>
+          <div class="phone"><div class="phone-screen rot">
+            <img class="on" src="assets/photography-mobile.jpg" alt="" decoding="async">
+            <img src="assets/salon-mobile.jpg" alt="" decoding="async">
+            <img src="assets/restaurant-mobile.jpg" alt="" decoding="async">
+            <img src="assets/gym-mobile.jpg" alt="" decoding="async">
+          </div></div>
         </div>
       </div>
     </div>
@@ -593,7 +612,7 @@
         <div class="vs-mid"><span>VS</span></div>
 
         <div class="side after">
-          <div class="side-top"><span class="pill-ok">With G-Tech ✨</span><span class="star">#1</span></div>
+          <div class="side-top"><span class="pill-ok">With GtechVyapar ✨</span><span class="star">#1</span></div>
           <div class="mini-search on"><span>🔍</span>your business name</div>
           <div class="mini-res hero-res"><i>★</i><div><b>Your Brand: Official Website</b><small>www.yourbrand.com · Book · Call · WhatsApp</small></div></div>
           <div class="mini-res"><i>📍</i><div><b>Your Brand on Maps</b><small>Open now · Get directions</small></div></div>
@@ -858,7 +877,7 @@
   <section id="why" style="padding-top:0">
     <div class="wrap why">
       <div class="reveal">
-        <span class="kicker">Why G-Tech</span>
+        <span class="kicker">Why GtechVyapar</span>
         <h2 style="font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:14px">Built around your users — not templates</h2>
         <p style="font-size:17px;margin-bottom:26px">We've designed, built and published our own apps used by real people. We bring that same product experience to your business.</p>
         <a class="btn btn-primary" href="#contact">Start your project →</a>
@@ -936,7 +955,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div>© <span id="year">2026</span> G-Tech by GurjantTech. All rights reserved.</div>
+    <div>© <span id="year">2026</span> GtechVyapar. All rights reserved.</div>
     <nav aria-label="Footer">
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
@@ -977,6 +996,25 @@
     }), { threshold: .1, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach(el => io.observe(el));
   } else reveals.forEach(el => el.classList.add("in"));
+
+  // Hero: show one sample website at a time — big window, small window and phone each show a different page of it
+  (() => {
+    const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymflow.app/dashboard"];
+    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymflow.app/attendance"];
+    const [m1, m2] = document.querySelectorAll(".hero-visual .mock");
+    const phone = document.querySelector(".hero-visual .phone-screen");
+    if (!m1 || !m2 || !phone || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const show = (box, i, urls) => {
+      box.querySelectorAll(".rot img").forEach((img, k) => img.classList.toggle("on", k === i));
+      const u = box.querySelector(".rot-url"); if (u && urls) u.textContent = urls[i];
+    };
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      i = (i + 1) % bigUrls.length;
+      show(m1, i, bigUrls); show(m2, i, smallUrls); show(phone.parentElement, i);
+    }, 4500);
+  })();
 
   // Live previews: scale 1280px-wide iframes to fit, load when near viewport
   const frames = document.querySelectorAll(".frame");
