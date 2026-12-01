@@ -1,4 +1,4 @@
-/* Renders G-Tech website packages from window.GTECH_PACKAGES (assets/packages-data.js). */
+/* Renders GtechVyapar website packages from window.GTECH_PACKAGES (assets/packages-data.js). */
 (function () {
   "use strict";
   const D = window.GTECH_PACKAGES;
@@ -7,6 +7,8 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = n => `${M.currency}${n.toLocaleString("en-IN")}`;
+  const plus = p => (p.pricePlus ? "+" : "");
+  const excl = D.notIncluded || [];
   const fee = p => `${money(p.maintenanceFee)}/${M.period}`;
   const months = n => `${n} month${n === 1 ? "" : "s"}`;
   const free = p => months(p.freeMonths);
@@ -40,6 +42,10 @@
     el.hidden = false;
   });
 
+  // Lowest package price, e.g. "₹7,999" in the homepage FAQ and offer line
+  const minPrice = Math.min(...D.packages.map(p => p.price));
+  document.querySelectorAll("[data-min-price]").forEach(el => { el.textContent = money(minPrice); });
+
   // Maintenance wording placeholders
   document.querySelectorAll("[data-free]").forEach(el => { el.textContent = freeAll; });
   document.querySelectorAll("[data-period]").forEach(el => { el.textContent = M.period; });
@@ -55,9 +61,11 @@
         <h3 id="pkg-${esc(p.id)}-name">${esc(p.name)}</h3>
         <p class="pkg-aud">${esc(p.audience)}</p>
         ${O ? `<span class="pkg-offer">${esc(offerTag)}</span>` : ""}
-        <p class="pkg-price"><b>${esc(money(offerPrice(p)))}</b>${O ? `<s aria-label="Regular price ${esc(money(wasPrice(p)))}">${esc(money(wasPrice(p)))}</s>` : ""}<span>one-time</span></p>
+        <p class="pkg-price"><b>${esc(money(offerPrice(p)) + plus(p))}</b>${O ? `<s aria-label="Regular price ${esc(money(wasPrice(p)))}">${esc(money(wasPrice(p)))}</s>` : ""}<span>one-time</span></p>
+        ${p.priceNote ? `<p class="pkg-note">${esc(p.priceNote)}</p>` : ""}
         ${p.everythingIn ? `<p class="pkg-all">Everything in ${esc(p.everythingIn)}, plus:</p>` : ""}
         <ul class="pkg-list">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        ${excl.length ? `<ul class="pkg-excl">${excl.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         <div class="pkg-maint">
           <strong>${esc(free(p))} free maintenance</strong>
           <span>Then ${esc(fee(p))}</span>
@@ -77,7 +85,7 @@
     const cell = v => v === true ? '<span class="yes" role="img" aria-label="Included">✓</span>'
       : v === false ? '<span class="no" role="img" aria-label="Not included">–</span>'
       : esc(v);
-    const rows = [{ feature: "Price (one-time)", values: D.packages.map(p => O ? `${money(offerPrice(p))} (was ${money(wasPrice(p))})` : money(p.price)) }].concat(D.comparison, [
+    const rows = [{ feature: "Price (one-time)", values: D.packages.map(p => O ? `${money(offerPrice(p))}${plus(p)} (was ${money(wasPrice(p))})` : money(p.price) + plus(p)) }].concat(D.comparison, [
       { feature: "Free maintenance", values: D.packages.map(free) },
       { feature: "Maintenance after free period", values: D.packages.map(fee) }
     ]);
@@ -112,9 +120,41 @@
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.audience)}</p>
         ${O ? `<span class="pk-offer">${esc(offerTag)}</span>` : ""}
-        <p class="pk-price"><b>${esc(money(offerPrice(p)))}</b>${O ? `<s>${esc(money(wasPrice(p)))}</s> ` : ""}one-time</p>
+        <p class="pk-price"><b>${esc(money(offerPrice(p)) + plus(p))}</b>${O ? `<s>${esc(money(wasPrice(p)))}</s> ` : ""}one-time</p>
+        ${p.priceNote ? `<p class="pk-note">${esc(p.priceNote)}</p>` : ""}
         <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+        ${excl.length ? `<p class="pk-excl">${excl.map(esc).join(" · ")}</p>` : ""}
         <a href="${esc(base)}#pkg-${esc(p.id)}" aria-label="View details of ${esc(p.name)}">View details →</a>
       </article>`).join("");
   }
+
+  // Structured data for Google, built from what is on the page so it never goes out of date:
+  // FAQPage from the visible FAQ, and an offer catalogue from the package data (packages page only).
+  const addJsonLd = obj => {
+    const s = document.createElement("script");
+    s.type = "application/ld+json"; s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  };
+  const faqs = [...document.querySelectorAll(".faq details")].map(d => ({
+    "@type": "Question",
+    name: d.querySelector("summary").textContent.trim(),
+    acceptedAnswer: { "@type": "Answer", text: d.querySelector("p").textContent.trim() }
+  }));
+  if (faqs.length) addJsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs });
+  if (cards) addJsonLd({
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Website packages",
+    url: "https://gtechvyapar.in/packages/",
+    itemListElement: D.packages.map(p => ({
+      "@type": "Offer",
+      name: p.name,
+      description: p.audience,
+      price: p.price,
+      priceCurrency: "INR",
+      url: `https://gtechvyapar.in/packages/#pkg-${p.id}`,
+      seller: { "@type": "Organization", name: "GtechVyapar", url: "https://gtechvyapar.in/" },
+      itemOffered: { "@type": "Service", name: p.name, serviceType: "Website design and development" }
+    }))
+  });
 })();

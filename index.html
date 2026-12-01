@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>GtechVyapar — Websites, Mobile Apps &amp; SaaS for Your Business</title>
+  <title>Website &amp; App Development Company in India | GtechVyapar</title>
   <meta name="description" content="GtechVyapar builds professional websites, Android &amp; iOS apps and SaaS products for businesses of every kind. Share your requirement — we design around your users and deliver.">
 
   <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) — keep near the top -->
@@ -22,11 +22,40 @@
   <meta name="twitter:description" content="Tell us your requirement. We build websites, Android &amp; iOS apps and SaaS products designed around your users.">
   <meta name="twitter:image" content="https://gtechvyapar.in/og-image-v3.png">
   <link rel="canonical" href="https://gtechvyapar.in/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Structured data for Google: who we are. FAQ and package prices are added by assets/packages.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://gtechvyapar.in/#org",
+        "name": "GtechVyapar",
+        "url": "https://gtechvyapar.in/",
+        "logo": "https://gtechvyapar.in/apple-touch-icon.png",
+        "image": "https://gtechvyapar.in/og-image-v3.png",
+        "email": "hello@gtechvyapar.in",
+        "description": "GtechVyapar builds professional websites, Android and iOS apps and SaaS products for businesses.",
+        "sameAs": ["https://play.google.com/store/apps/dev?id=8676474932665421959"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gtechvyapar.in/#website",
+        "url": "https://gtechvyapar.in/",
+        "name": "GtechVyapar",
+        "publisher": { "@id": "https://gtechvyapar.in/#org" }
+      }
+    ]
+  }
+  </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
   <!-- Security: only allow resources from trusted sources -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://gtech10926.github.io; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://gtech10926.github.io; connect-src https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -204,6 +233,9 @@
     .pk-mini .pk-price b{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-right:4px}
     .pk-mini .pk-price s{font-size:15px;font-weight:600;margin-right:6px}
     .pk-offer{align-self:flex-start;background:#fef3c7;color:#a16207;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+    .pk-mini .pk-note{font-size:12.5px;color:var(--muted);margin:-10px 0 14px}
+    .pk-mini .pk-excl{font-size:13px;font-weight:600;color:#dc2626;margin:-8px 0 18px}
+    .pk-mini .pk-excl::before{content:"✕ "}
     .pk-mini ul{list-style:none;display:grid;gap:7px;font-size:14px;color:var(--ink-2);margin-bottom:20px}
     .pk-mini li{display:flex;gap:8px}
     .pk-mini li::before{content:"✓";color:var(--accent);font-weight:700}
@@ -257,6 +289,10 @@
     textarea{min-height:110px;resize:vertical}
     form .btn{width:100%;justify-content:center;margin-top:18px}
     .form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+    .form-status{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;text-align:center}
+    .form-status.ok{background:#dcfce7;color:#166534}
+    .form-status.err{background:#fee2e2;color:#991b1b}
+    #quote button[disabled]{opacity:.7;cursor:wait}
 
     footer{background:#070c17;color:#94a3b8;padding:36px 0;font-size:14px}
     .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
@@ -493,25 +529,25 @@
             <div class="bar"><i></i><i></i><i></i><span class="rot-url">photography-studio.site</span></div>
             <div class="frame rot">
               <img class="on" src="assets/photography-desktop.jpg" alt="" decoding="async">
-              <img src="assets/salon-desktop.jpg" alt="" decoding="async">
-              <img src="assets/restaurant-desktop.jpg" alt="" decoding="async">
-              <img src="assets/gymflow-dashboard.jpg" alt="" decoding="async">
+              <img data-src="assets/salon-desktop.jpg" alt="" decoding="async">
+              <img data-src="assets/restaurant-desktop.jpg" alt="" decoding="async">
+              <img data-src="assets/gymflow-dashboard.jpg" alt="" decoding="async">
             </div>
           </div>
           <div class="mock m2">
             <div class="bar"><i></i><i></i><i></i><span class="rot-url">photography-studio.site/portfolio</span></div>
             <div class="frame rot">
               <img class="on" src="assets/photography-gallery.jpg" alt="" decoding="async">
-              <img src="assets/salon-services.jpg" alt="" decoding="async">
-              <img src="assets/restaurant-dishes.jpg" alt="" decoding="async">
-              <img src="assets/gym-attendance.jpg" alt="" decoding="async">
+              <img data-src="assets/salon-services.jpg" alt="" decoding="async">
+              <img data-src="assets/restaurant-dishes.jpg" alt="" decoding="async">
+              <img data-src="assets/gym-attendance.jpg" alt="" decoding="async">
             </div>
           </div>
           <div class="phone"><div class="phone-screen rot">
             <img class="on" src="assets/photography-mobile.jpg" alt="" decoding="async">
-            <img src="assets/salon-mobile.jpg" alt="" decoding="async">
-            <img src="assets/restaurant-mobile.jpg" alt="" decoding="async">
-            <img src="assets/gym-mobile.jpg" alt="" decoding="async">
+            <img data-src="assets/salon-mobile.jpg" alt="" decoding="async">
+            <img data-src="assets/restaurant-mobile.jpg" alt="" decoding="async">
+            <img data-src="assets/gym-mobile.jpg" alt="" decoding="async">
           </div></div>
         </div>
       </div>
@@ -638,7 +674,7 @@
       <div class="head reveal">
         <span class="kicker">Our packages</span>
         <h2>Website packages for every stage of business</h2>
-        <p><strong style="color:#a16207">New Year offer: 50% off every package, now from ₹9,999.</strong> Start with a polished website or go all the way to bookings, customers and reports in one dashboard. Every package includes free maintenance after launch.</p>
+        <p><strong style="color:#a16207">New Year offer: 50% off every package, now from <span data-min-price>₹7,999</span>.</strong> Start with a polished website or go all the way to bookings, customers and reports in one dashboard. Every package includes free maintenance after launch.</p>
       </div>
       <div class="pk-grid" data-pkg-teaser="packages/"></div>
       <div class="pk-cta reveal"><a class="btn btn-primary" href="packages/#compare">Compare all packages →</a></div>
@@ -672,7 +708,7 @@
             </ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://gtech10926.github.io/photographyWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a>
-              <a class="btn btn-outline" href="#contact" data-project="Photography website">I want this</a>
+              <a class="btn btn-outline" href="#contact" data-project="Photography website">Get this mine →</a>
             </div>
           </div>
         </article>
@@ -695,7 +731,7 @@
             </ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://gtech10926.github.io/salonWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a>
-              <a class="btn btn-outline" href="#contact" data-project="Salon website">I want this</a>
+              <a class="btn btn-outline" href="#contact" data-project="Salon website">Get this mine →</a>
             </div>
           </div>
         </article>
@@ -718,15 +754,15 @@
             </ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://gtech10926.github.io/restaurentsWebsiteSample/restaurant/" target="_blank" rel="noopener noreferrer">View live sample ↗</a>
-              <a class="btn btn-outline" href="#contact" data-project="Restaurant website">I want this</a>
+              <a class="btn btn-outline" href="#contact" data-project="Restaurant website">Get this mine →</a>
             </div>
           </div>
         </article>
 
-        <article class="case reveal"><span class="corner">Ready SaaS</span>
+        <article class="case reveal"><span class="corner">Live Sample</span>
           <div class="case-shot">
             <div class="mock">
-              <div class="bar"><i></i><i></i><i></i><span>gtech10926.github.io/gymProduct-sample/dashboard</span></div>
+              <div class="bar"><i></i><i></i><i></i></div>
               <a class="frame" href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer" aria-label="Open the GymFlow live demo"><img src="assets/gymflow-dashboard.jpg" alt="GymFlow dashboard showing members, active memberships, expiring plans, today's collections, revenue and attendance" loading="lazy"><span class="play-demo">Try live demo ↗</span></a>
             </div>
           </div>
@@ -741,9 +777,9 @@
             </ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer">Try website demo ↗</a>
-              <a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">Get this for my gym</a>
+              <a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">Get this mine →</a>
             </div>
-            <p class="demo-note">Demo login: just pick any sample account — no sign-up needed.<br><a href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer">gtech10926.github.io/gymProduct-sample</a></p>
+            <p class="demo-note">Demo login: just pick any sample account — no sign-up needed.</p>
           </div>
         </article>
       </div>
@@ -902,7 +938,7 @@
         <details><summary>Can you build a website like your samples for my business?</summary><p>Yes. Our photography, salon, restaurant and gym samples can be customised with your name, logo, photos, colours and features — or we can build something completely new from your requirement.</p></details>
         <details><summary>Do you build both Android and iOS apps?</summary><p>Yes. We build apps for Android (Google Play) and iOS (App Store), and can help you publish them under your own account.</p></details>
         <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymFlow for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
-        <details><summary>How much does a project cost?</summary><p>It depends on what you need. Share your requirement through the form below and we'll send you a clear quote.</p></details>
+        <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. Mobile apps and SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
         <details><summary>Do you provide support after launch?</summary><p>Yes — we offer ongoing maintenance, updates and new features after your project goes live.</p></details>
       </div>
     </div>
@@ -916,7 +952,7 @@
         <h2 style="font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:16px">Tell us your requirement</h2>
         <p>Website, mobile app or SaaS — share what you have in mind and we'll get back to you with ideas and a quote.</p>
         <div class="info">
-          <a href="mailto:gtech10926@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>gtech10926@gmail.com</a>
+          <a href="mailto:hello@gtechvyapar.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hello@gtechvyapar.in</a>
           <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18l15-9Z"/></svg>Google Play developer profile</a>
         </div>
         <a class="btn btn-ghost-dark" href="#work">Browse live samples</a>
@@ -924,7 +960,7 @@
 
       <form id="quote" class="reveal" novalidate>
         <h3>Request a free quote</h3>
-        <p>This opens your email app with your details filled in.</p>
+        <p>Share a few details and we'll get back to you within 24 hours.</p>
         <div class="fields">
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization"></div>
@@ -947,7 +983,8 @@
           <div class="field full"><label for="f-msg">Your requirement</label><textarea id="f-msg" name="message" required placeholder="Tell us about your business and what you'd like to build…"></textarea></div>
         </div>
         <button class="btn btn-primary" type="submit">Send requirement →</button>
-        <div class="form-note">Or email us directly at gtech10926@gmail.com</div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        <div class="form-note">Or email us directly at hello@gtechvyapar.in</div>
       </form>
     </div>
   </section>
@@ -1008,6 +1045,9 @@
       box.querySelectorAll(".rot img").forEach((img, k) => img.classList.toggle("on", k === i));
       const u = box.querySelector(".rot-url"); if (u && urls) u.textContent = urls[i];
     };
+    // The other sample screenshots load only after the page has finished loading (faster first paint on mobile)
+    const loadRest = () => document.querySelectorAll(".hero-visual img[data-src]").forEach(img => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+    if (document.readyState === "complete") loadRest(); else addEventListener("load", loadRest, { once: true });
     let i = 0;
     setInterval(() => {
       if (document.hidden) return;
@@ -1059,16 +1099,45 @@
   const typeSel = document.getElementById("f-type");
   document.querySelectorAll("[data-project]").forEach(a => a.addEventListener("click", () => { typeSel.value = a.dataset.project; }));
 
-  // Quote form -> mailto
-  document.getElementById("quote").addEventListener("submit", e => {
+  // Quote form -> Web3Forms (sends to hello@gtechvyapar.in without leaving the site).
+  // Paste the access key from https://web3forms.com here. While it is empty, the form opens the email app instead.
+  const WEB3FORMS_KEY = "4bdf7ce2-7488-445b-8289-5fb622e5a784";
+  const quote = document.getElementById("quote");
+  const statusBox = document.getElementById("form-status");
+  const submitBtn = quote.querySelector('button[type="submit"]');
+  const showStatus = (text, ok) => { statusBox.textContent = text; statusBox.className = "form-status " + (ok ? "ok" : "err"); statusBox.hidden = false; };
+  quote.addEventListener("submit", async e => {
     e.preventDefault();
-    const fd = new FormData(e.target);
+    const fd = new FormData(quote);
     const name = fd.get("name").trim(), msg = fd.get("message").trim();
     if (!name) return document.getElementById("f-name").focus();
     if (!msg) return document.getElementById("f-msg").focus();
     const subject = `New project enquiry: ${fd.get("type")} — ${name}`;
     const body = `Name: ${name}\nBusiness: ${fd.get("business")}\nPhone/WhatsApp: ${fd.get("phone")}\nProject type: ${fd.get("type")}\n\nRequirement:\n${msg}`;
-    location.href = `mailto:gtech10926@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:hello@gtechvyapar.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (!WEB3FORMS_KEY) { location.href = mailto; return; }
+    const label = submitBtn.textContent;
+    submitBtn.disabled = true; submitBtn.textContent = "Sending…"; statusBox.hidden = true;
+    try {
+      // Sent as plain form data (not JSON) so the browser makes a simple request with no CORS pre-check.
+      const payload = new FormData();
+      Object.entries({
+        access_key: WEB3FORMS_KEY, subject, from_name: "GtechVyapar website",
+        name, business: fd.get("business"), phone: fd.get("phone"), project_type: fd.get("type"), message: msg
+      }).forEach(([k, v]) => payload.append(k, v));
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
+      quote.reset();
+      showStatus("Thank you! Your requirement has been sent. We'll contact you within 24 hours.", true);
+    } catch (err) {
+      console.error("Web3Forms:", err);
+      // Safety net: if the background send fails, open the email app with the details filled in so the enquiry isn't lost.
+      showStatus("Couldn't send it from here, so we're opening your email app with your details filled in. Just press Send.", false);
+      location.href = mailto;
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = label;
+    }
   });
 </script>
 </body>

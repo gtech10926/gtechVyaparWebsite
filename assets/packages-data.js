@@ -1,5 +1,5 @@
 /*
- * G-Tech website packages: the single source of truth.
+ * GtechVyapar website packages: the single source of truth.
  * Edit names, features, comparison rows, maintenance terms and contact details here.
  * The packages page (/packages/) and the homepage "Our Packages" section render from this file.
  * Prices are one-time build fees in INR; maintenance fees are per period after each package's free months.
@@ -9,9 +9,9 @@ window.GTECH_PACKAGES = {
     // WhatsApp number with country code, digits only, e.g. "919876543210".
     // While empty, WhatsApp buttons fall back to an email with the same message.
     whatsapp: "",
-    email: "gtech10926@gmail.com",
+    email: "hello@gtechvyapar.in",
     enquiryUrl: "/#contact",
-    brand: "G-Tech"
+    brand: "GtechVyapar"
   },
 
 
@@ -22,6 +22,9 @@ window.GTECH_PACKAGES = {
     label: "New Year offer",
     percent: 50
   },
+
+  // Shown in red on every package card (packages page and homepage).
+  notIncluded: ["Domain not included", "Hosting not included"],
 
   maintenance: {
     period: "month", // "month" or "year": updates all maintenance wording
@@ -57,7 +60,7 @@ window.GTECH_PACKAGES = {
       code: "Package A",
       name: "Basic Website",
       short: "Basic",
-      price: 9999,
+      price: 7999,
       audience: "Affordable entry package for individuals and small businesses",
       ribbon: "Affordable entry",
       featured: false,
@@ -74,7 +77,7 @@ window.GTECH_PACKAGES = {
       ],
       highlights: ["Up to 5 sections/pages", "Gallery & contact form", "WhatsApp & social links", "Basic SEO"],
       freeMonths: 1,
-      maintenanceFee: 999
+      maintenanceFee: 799
     },
     {
       id: "professional",
@@ -106,6 +109,8 @@ window.GTECH_PACKAGES = {
       name: "Business Pro",
       short: "Business Pro",
       price: 49999,
+      pricePlus: true, // shows "₹49,999+": final price depends on the features chosen
+      priceNote: "Final price depends on the features you need",
       audience: "For businesses needing complete digital management",
       ribbon: "",
       featured: false,
