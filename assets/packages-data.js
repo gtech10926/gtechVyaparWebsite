@@ -3,29 +3,45 @@
  * Edit names, features, comparison rows, maintenance terms and contact details here.
  * The packages page (/packages/) and the homepage "Our Packages" section render from this file.
  * Prices are one-time build fees in INR; maintenance fees are per period after each package's free months.
+ *
+ * After editing packages, run:  node tools/prerender.js
+ * It writes the cards, comparison table and maintenance lists into the HTML itself,
+ * so Google and link previews can read them without running JavaScript.
  */
 window.GTECH_PACKAGES = {
+  // Contact details used on every page. Anything left empty stays hidden on the site.
   contact: {
-    // WhatsApp number with country code, digits only, e.g. "919876543210".
-    // While empty, WhatsApp buttons fall back to an email with the same message.
-    whatsapp: "",
+    // WhatsApp number, encoded so it never appears as plain text on the site, in link previews or in the page source.
+    // Buttons open WhatsApp only when clicked. Once set, a floating WhatsApp button appears on every page.
+    // To change the number, run:  node -e 'console.log(Buffer.from("91XXXXXXXXXX").toString("base64"))'
+    // and paste the result here (country code + number, digits only). Leave empty to hide all WhatsApp buttons.
+    whatsappCode: "OTE4Njk5NDk5MjE0",
+    // Phone number shown publicly in the contact section and footer. Kept empty on purpose: the number stays private.
+    phone: "",
+    // City shown as "Based in <city>, serving clients across India".
+    city: "Bangalore",
+    // Social profile URLs. Empty ones stay hidden. Add linkedin / instagram here later
+    // (and a matching <a data-social="..."> link in the footers).
+    youtube: "https://www.youtube.com/@GtechVyapar",
     email: "hello@gtechvyapar.in",
     enquiryUrl: "/#contact",
     brand: "GtechVyapar"
   },
 
-
   // Offer shown on the one-time website price (not on maintenance). The price charged stays "price";
   // a crossed-out "was" price is shown so that "price" is this percent off it.
-  // Set percent to 0 (or delete this block) to hide the offer.
+  // Only run an offer with a real end date: it hides itself automatically after endsOn (YYYY-MM-DD).
+  // Set percent to 0 to show plain prices (current setting).
   offer: {
     label: "New Year offer",
-    percent: 50
+    percent: 0,
+    endsOn: "2027-01-31"
   },
 
   // Shown in red on every package card (packages page and homepage).
   notIncluded: ["Domain not included", "Hosting not included"],
 
+  // Maintenance = the monthly "care plan" that starts after each package's free months.
   maintenance: {
     period: "month", // "month" or "year": updates all maintenance wording
     currency: "₹",
