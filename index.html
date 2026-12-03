@@ -491,6 +491,55 @@
     @media (max-width:900px){.ma .wrap{grid-template-columns:1fr}.ma-visual{max-width:520px;width:100%;margin:0 auto}}
     @media (max-width:600px){.ma-feats{grid-template-columns:1fr}.ma-visual{height:430px}.ma-phone{width:180px;height:370px;border-radius:30px}.ma-scr{border-radius:22px}.ma-phone.p1{left:0}.ma-phone.p2{right:0}.ma-toast{left:0;bottom:10px}.ma-actions .btn{width:100%;justify-content:center}}
     @media (prefers-reduced-motion:reduce){.ma-toast{animation:none}}
+
+    /* ===== Colourful design layer (v2, bolder) ===== */
+    :root{
+      --dots:radial-gradient(rgba(79,70,229,.18) 1px,transparent 1.5px);
+      --grid:linear-gradient(rgba(79,70,229,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,.07) 1px,transparent 1px);
+      --rainbow:linear-gradient(90deg,#2563eb,#7c3aed 45%,#db2777 75%,#f59e0b);
+    }
+    body{background:#fff}
+
+    /* --- Hero: white base, faint grid, gradient headline --- */
+    .hero{position:relative;overflow:hidden;padding:96px 0 88px;background:#fff}
+    .hero::before{content:"";position:absolute;inset:0;background-image:var(--grid);background-size:52px 52px;
+      mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);pointer-events:none}
+    .hero .wrap{position:relative;z-index:1}
+    .hero h1 span{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero .pill b{background:linear-gradient(90deg,#fde047,#f59e0b);color:#422006}
+
+    /* Stats strip: white with gradient numbers */
+    .strip{background:#fff;border-color:#eef0f7}
+    .strip .stat strong{background:linear-gradient(90deg,#0b1220,#5b21b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* --- Light sections: one clean white base everywhere --- */
+    #services,#packages,#work,#industries,#products,#process,#why,#faq{background:#fff}
+
+    #contact{position:relative;overflow:hidden;background:
+        radial-gradient(760px 440px at 100% 0%,rgba(124,58,237,.50),transparent 60%),
+        radial-gradient(760px 440px at 0% 100%,rgba(20,184,166,.38),transparent 60%),
+        radial-gradient(500px 300px at 50% 50%,rgba(236,72,153,.18),transparent 65%),
+        linear-gradient(160deg,#0b1030,#1a1050)}
+
+    /* --- Headings: gradient kicker pill + rainbow accent line --- */
+    .head .kicker,.why .kicker{background:linear-gradient(90deg,rgba(37,99,235,.12),rgba(124,58,237,.12));border:1px solid rgba(124,58,237,.2);padding:5px 14px;border-radius:999px;color:#5b21b6}
+    .head h2::after{content:"";display:block;width:72px;height:4px;border-radius:4px;margin-top:16px;background:var(--rainbow)}
+    .head.center h2::after{margin-left:auto;margin-right:auto}
+
+    /* --- Cards: frosted glass with a glowing gradient border on hover --- */
+    .card,.pk-mini,.app,.step,.chip,details,.why-item{background:#fff;border-color:#e8eaf6;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 34px rgba(79,70,229,.10)}
+    .card,.pk-mini,.app,.step{position:relative}
+    .card::after,.pk-mini::after,.app::after,.step::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:var(--rainbow);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;pointer-events:none}
+    .card:hover::after,.pk-mini:hover::after,.app:hover::after,.step:hover::after{opacity:1}
+    .card:hover,.app:hover,.pk-mini:hover{box-shadow:0 20px 50px rgba(124,58,237,.20)}
+    .ico{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.30)}
+    .card:nth-child(3n+2) .ico{background:linear-gradient(135deg,#14b8a6,#2563eb);box-shadow:0 8px 20px rgba(20,184,166,.30)}
+    .card:nth-child(3n) .ico{background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 8px 20px rgba(236,72,153,.30)}
+    .pk-mini.featured{background:#fff;box-shadow:0 2px 4px rgba(37,99,235,.06),0 24px 60px rgba(124,58,237,.28)}
+    .step::before{font-size:30px;font-weight:800;background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .case{box-shadow:0 20px 60px rgba(30,58,138,.14)}
+
   </style>
 </head>
 <body>
@@ -520,15 +569,15 @@
     <div class="wrap hero-grid">
       <div>
         <div class="pill"><b>New</b>Ready-made SaaS for gyms &amp; studios</div>
-        <h1>Websites &amp; booking apps <span>for salons, gyms, studios and restaurants.</span></h1>
-        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymFlow, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>.</p>
+        <h1>Websites &amp; booking apps <span>for any food business, salons, gyms and studios.</span></h1>
+        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymFlow, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>, ready in just 48 hours.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Share your requirement <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#work">See live samples</a>
           <a class="btn btn-wa" href="#contact" data-wa="Hi GtechVyapar! I'd like to book a free 15-minute call about a website or app." data-wa-only hidden>Chat on WhatsApp</a>
         </div>
         <div class="checks">
-          <span>Websites</span><span>Android apps</span><span>Booking &amp; payments</span><span>Gym SaaS</span><span>iOS on request</span>
+          <span>Website ready in 48 hours</span><span>Android apps</span><span>Booking &amp; payments</span><span>Gym SaaS</span><span>iOS on request</span>
         </div>
       </div>
 
@@ -694,7 +743,7 @@
         
         <p class="pk-price"><b>₹7,999</b>one-time</p>
         
-        <ul><li>Up to 5 sections/pages</li><li>Gallery &amp; contact form</li><li>WhatsApp &amp; social links</li><li>Basic SEO</li></ul>
+        <ul><li>Ready in 48 hours</li><li>Up to 5 sections/pages</li><li>Gallery &amp; contact form</li><li>WhatsApp &amp; social links</li><li>Basic SEO</li></ul>
         <p class="pk-note">1 month free maintenance, then ₹799/month</p>
         <p class="pk-excl">Domain not included · Hosting not included</p>
         <a href="packages/#pkg-starter" aria-label="View details of Basic Website">View details →</a>
@@ -797,7 +846,7 @@
         <article class="case reveal"><span class="corner teal">Sample design</span>
           <div class="case-shot">
             <div class="mock">
-              <div class="bar"><i></i><i></i><i></i><span>gtech10926.github.io/photographyWebsiteSample</span></div>
+              <div class="bar"><i></i><i></i><i></i></div>
               <div class="frame"><img class="ph" src="assets/photography-desktop.jpg" alt="Photography studio sample website" loading="lazy"><iframe data-src="https://gtech10926.github.io/photographyWebsiteSample/" title="Photography website sample — live preview" tabindex="-1" loading="lazy"></iframe></div>
             </div>
           </div>
@@ -819,7 +868,7 @@
         <article class="case reveal"><span class="corner teal">Sample design</span>
           <div class="case-shot">
             <div class="mock">
-              <div class="bar"><i></i><i></i><i></i><span>gtech10926.github.io/salonWebsiteSample</span></div>
+              <div class="bar"><i></i><i></i><i></i></div>
               <div class="frame"><img class="ph" src="assets/salon-desktop.jpg" alt="Salon and spa sample website" loading="lazy"><iframe data-src="https://gtech10926.github.io/salonWebsiteSample/" title="Salon website sample — live preview" tabindex="-1" loading="lazy"></iframe></div>
             </div>
           </div>
@@ -842,22 +891,22 @@
         <article class="case reveal"><span class="corner teal">Sample design</span>
           <div class="case-shot">
             <div class="mock">
-              <div class="bar"><i></i><i></i><i></i><span>gtech10926.github.io/restaurentsWebsiteSample</span></div>
-              <div class="frame"><img class="ph" src="assets/restaurant-desktop.jpg" alt="Restaurant sample website" loading="lazy"><iframe data-src="https://gtech10926.github.io/restaurentsWebsiteSample/restaurant/" title="Restaurant website sample — live preview" tabindex="-1" loading="lazy"></iframe></div>
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="frame"><img class="ph" src="assets/restaurant-desktop.jpg" alt="Restaurant sample website" loading="lazy"></div>
             </div>
           </div>
           <div class="case-body">
-            <div class="tagrow"><span class="tag">Website</span><span class="tag alt">Restaurant &amp; Café</span></div>
-            <h3>Restaurant Website</h3>
-            <p>One restaurant built at four package levels (Starter, Professional, Business Pro and Enterprise), from a premium online presence to a multi-branch platform with online orders, payments and an admin dashboard. Open the sample and pick a level to try it.</p>
+            <div class="tagrow"><span class="tag">Website</span><span class="tag alt">Food Business</span></div>
+            <h3>Food Business Website</h3>
+            <p>Website samples for restaurants and fast food outlets, each built at four package levels (Starter, Professional, Business Pro and Enterprise), from a premium online presence to a multi-branch platform with online orders, payments and an admin dashboard. Open the sample, choose your business type and pick a level to try it.</p>
             <ul class="feat">
               <li>Menu &amp; dish showcase</li><li>Table reservations</li>
               <li>Online ordering &amp; delivery</li><li>Payments integration</li>
               <li>Admin dashboard</li><li>Multi-branch support</li>
             </ul>
             <div class="actions">
-              <a class="btn btn-primary" href="https://gtech10926.github.io/restaurentsWebsiteSample/restaurant/" target="_blank" rel="noopener noreferrer">View live sample ↗</a>
-              <a class="btn btn-outline" href="#contact" data-project="Restaurant website">I want this →</a>
+              <a class="btn btn-primary" href="https://gtech10926.github.io/restaurentsWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a>
+              <a class="btn btn-outline" href="#contact" data-project="Food business website">I want this →</a>
             </div>
           </div>
         </article>
@@ -1061,6 +1110,7 @@
         <details><summary>Do you build both Android and iOS apps?</summary><p>Android is our core: we have 8 apps of our own live on Google Play. iOS apps are available on request, built cross-platform so you get both from one project. We publish them under your own account.</p></details>
         <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymFlow for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
         <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. Mobile apps and SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
+        <details><summary>How fast can my website be ready?</summary><p>Our Basic website is ready in just 48 hours once we have your content (text, photos and logo). Professional websites typically take 2 to 3 weeks and Business Pro 4 weeks or more. See our <a href="packages/">website packages</a>.</p></details>
         <details><summary>Do you provide support after launch?</summary><p>Yes. Every website package includes free maintenance after launch. After that, an optional monthly care plan (from <span data-min-fee>₹799/month</span>) covers updates, backups, security and small fixes. New features are quoted separately.</p></details>
         <details><summary>How do payments work?</summary><p>Fixed price, agreed in writing before we start. You pay 50% in advance to book your start date and 50% before going live. Two rounds of revisions are included. UPI and bank transfer are accepted. See our <a href="terms/">terms</a>.</p></details>
       </div>
@@ -1102,7 +1152,7 @@
               <option>Business Pro package</option>
               <option>Photography website</option>
               <option>Salon website</option>
-              <option>Restaurant website</option>
+              <option>Food business website</option>
               <option>Gym management SaaS</option>
               <option>Android app</option>
               <option>iOS app (on request)</option>
