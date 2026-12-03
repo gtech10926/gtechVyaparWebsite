@@ -82,6 +82,7 @@ window.GTECH_PACKAGES = {
       featured: false,
       everythingIn: "",
       features: [
+        "Ready in 48 hours once your content is in",
         "Up to 5 sections/pages",
         "Mobile responsive design",
         "About and Services",
@@ -91,7 +92,7 @@ window.GTECH_PACKAGES = {
         "Social media links",
         "Basic SEO"
       ],
-      highlights: ["Up to 5 sections/pages", "Gallery & contact form", "WhatsApp & social links", "Basic SEO"],
+      highlights: ["Ready in 48 hours", "Up to 5 sections/pages", "Gallery & contact form", "WhatsApp & social links", "Basic SEO"],
       freeMonths: 1,
       maintenanceFee: 799
     },
@@ -149,6 +150,7 @@ window.GTECH_PACKAGES = {
   // Comparison table. Values are in package order: true = included, false = not included, text = shown as-is.
   // The price row and the two maintenance rows are added automatically from the package data above.
   comparison: [
+    { feature: "Ready in", values: ["48 hours", "2 to 3 weeks", "4 weeks or more"] },
     { feature: "Pages", values: ["Up to 5", "Up to 10", "Up to 10"] },
     { feature: "Design", values: ["Mobile responsive", "Premium custom", "Premium custom"] },
     { feature: "About & Services", values: [true, true, true] },
