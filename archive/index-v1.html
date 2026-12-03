@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="Discover useful, creative and user-friendly Android apps by GurjantTech. Explore BrainBuzz, Docora, Curvify, Radha Rani and more.">
+  <title>GurjantTech — Apps for Everyday Life</title>
+
+  <!-- Social sharing preview: WhatsApp, Facebook, LinkedIn, etc. -->
+  <link rel="canonical" href="https://gurjanttech.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GurjantTech">
+  <meta property="og:title" content="GurjantTech — Apps for Everyday Life">
+  <meta property="og:description" content="Discover useful, creative and user-friendly Android apps made to simplify everyday life.">
+  <meta property="og:url" content="https://gurjanttech.github.io/">
+  <meta property="og:image" content="https://gurjanttech.github.io/og-image.png">
+  <meta property="og:image:secure_url" content="https://gurjanttech.github.io/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GurjantTech — Building useful apps for everyday life">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GurjantTech — Apps for Everyday Life">
+  <meta name="twitter:description" content="Discover useful, creative and user-friendly Android apps made to simplify everyday life.">
+  <meta name="twitter:image" content="https://gurjanttech.github.io/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#070b18;--panel:#0f1629;--panel2:#141d35;--text:#f4f6ff;--muted:#9fabc8;--dim:#6f7b99;
+      --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+      --purple:#9a83ff;--blue:#5f9bff;--mint:#5fe0bd;--pink:#ff7ac6;
+      --grad:linear-gradient(100deg,#a48bff 0%,#6aa4ff 50%,#5fe0bd 100%);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    ::selection{background:rgba(154,131,255,.35)}
+
+    /* ---------- Ambient background ---------- */
+    .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+    .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+    .blob.b1{width:520px;height:520px;background:#5b3ff0;top:-160px;left:-120px}
+    .blob.b2{width:460px;height:460px;background:#1f6dff;top:120px;right:-160px;animation-delay:-6s;opacity:.4}
+    .blob.b3{width:380px;height:380px;background:#13b394;top:900px;left:30%;animation-delay:-12s;opacity:.18}
+    @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(80px,60px) scale(1.15)}}
+
+    /* ---------- Scroll progress ---------- */
+    .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:50}
+
+    /* ---------- Header ---------- */
+    header{position:sticky;top:0;z-index:20;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+    header.scrolled{background:rgba(7,11,24,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-color:var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.6px}
+    .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#7a5cf5,#3f8cff);font-size:17px;font-weight:800;box-shadow:0 6px 20px rgba(110,90,245,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+    .brand b{color:var(--purple)}
+    nav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+    nav a{padding:8px 14px;border-radius:10px;transition:color .2s,background .2s}
+    nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+    nav a.nav-cta{color:#fff;background:rgba(154,131,255,.14);border:1px solid rgba(154,131,255,.3);margin-left:6px}
+    nav a.nav-cta:hover{background:rgba(154,131,255,.26)}
+
+    /* ---------- Hero ---------- */
+    .hero{position:relative;text-align:center;padding:96px 0 40px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#d4cbff;border-radius:999px;padding:7px 16px 7px 8px;font-size:12px;font-weight:700;letter-spacing:.4px}
+    .eyebrow .dot{display:inline-grid;place-items:center;height:22px;padding:0 9px;border-radius:999px;background:linear-gradient(100deg,#7a5cf5,#3f8cff);color:#fff;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+    h1{font-size:clamp(42px,7.4vw,86px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:26px auto 22px;max-width:960px}
+    h1 .grad{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+    @keyframes shimmer{to{background-position:200% center}}
+    .hero p.lead{color:var(--muted);font-size:clamp(16px,1.6vw,18.5px);max-width:660px;margin:0 auto}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;overflow:hidden}
+    .btn-primary{background:linear-gradient(105deg,#7a5cf5,#3f8cff);box-shadow:0 14px 36px rgba(100,90,245,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(100,90,245,.55)}
+    .btn-primary:after{content:"";position:absolute;top:-50%;bottom:-50%;left:-40%;width:30%;transform:rotate(20deg);background:rgba(255,255,255,.28);filter:blur(10px);animation:shine 5s ease-in-out infinite}
+    @keyframes shine{0%,60%{left:-40%}85%,100%{left:130%}}
+    .btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.04)}
+    .btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+    .btn svg{width:18px;height:18px}
+
+    /* Floating dock of app icons */
+    .dock{display:inline-flex;gap:14px;margin-top:64px;padding:14px;border-radius:28px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+    .dock a{position:relative;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-.5px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);animation:bob 4.5s ease-in-out infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+    .dock a:hover{transform:translateY(-10px) scale(1.12)!important;animation-play-state:paused}
+    .dock a .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:#fff;color:#0b1020;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+    .dock a:hover .tip{opacity:1;transform:translateX(-50%) translateY(0)}
+    .dock a:nth-child(2){animation-delay:-.5s}.dock a:nth-child(3){animation-delay:-1s}.dock a:nth-child(4){animation-delay:-1.5s}
+    .dock a:nth-child(5){animation-delay:-2s}.dock a:nth-child(6){animation-delay:-2.5s}.dock a:nth-child(7){animation-delay:-3s}.dock a:nth-child(8){animation-delay:-3.5s}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .sm{font-size:15px!important}.xs{font-size:13px!important}
+
+    /* Icon colours (shared by dock + cards) */
+    .c1{background:linear-gradient(145deg,#7658f5,#b344e8)}
+    .c2{background:linear-gradient(145deg,#2688ff,#16b8c4)}
+    .c3{background:linear-gradient(145deg,#16a98c,#4fc7a5)}
+    .c4{background:linear-gradient(145deg,#f19a36,#ef5e65)}
+    .c5{background:linear-gradient(145deg,#5269d9,#8b72ff)}
+    .c6{background:linear-gradient(145deg,#e05c9b,#875be8)}
+    .c7{background:linear-gradient(145deg,#e2a43b,#d66a42)}
+    .c8{background:linear-gradient(145deg,#ed8bb6,#9b65d8)}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:56px auto 0;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+    .stat{padding:20px 12px}
+    .stat+.stat{border-left:1px solid var(--line)}
+    .stat strong{display:block;font-size:30px;font-weight:800;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat span{color:var(--dim);font-size:13px;font-weight:600}
+
+    /* Marquee */
+    .marquee{margin-top:80px;border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+    .track span{display:flex;align-items:center;gap:26px;padding:18px 13px;font-size:15px;font-weight:700;color:#7f8bab;white-space:nowrap}
+    .track span:after{content:"✦";color:var(--purple);font-size:12px}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+
+    /* ---------- Sections ---------- */
+    section{padding:96px 0 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+    .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.8px;color:var(--purple);text-transform:uppercase}
+    .kicker:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--grad)}
+    .section-head h2,.about h2,.contact h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:10px 0 8px;font-weight:800}
+    .section-head p{color:var(--muted);margin:0;font-size:15px}
+
+    /* Filters */
+    .filters{display:flex;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+    .filters button{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:none;border:0;padding:8px 14px;border-radius:10px;cursor:pointer;transition:color .2s,background .2s}
+    .filters button:hover{color:#fff}
+    .filters button.active{color:#fff;background:linear-gradient(105deg,rgba(122,92,245,.5),rgba(63,140,255,.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+
+    /* App cards */
+    .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .app{--mx:50%;--my:50%;position:relative;display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:var(--radius);background:linear-gradient(160deg,rgba(28,38,66,.9),rgba(13,19,36,.92));border:1px solid var(--line);isolation:isolate;overflow:hidden;opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s}
+    .app.is-visible{opacity:1;transform:none}
+    .app.hidden{display:none}
+    .app:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(154,131,255,.18),transparent 45%);opacity:0;transition:opacity .3s}
+    .app:hover{border-color:rgba(154,131,255,.4);box-shadow:0 26px 60px rgba(0,0,0,.4);transform:translateY(-5px)}
+    .app:hover:before{opacity:1}
+    .app-icon{width:68px;height:68px;flex:0 0 68px;border-radius:20px;display:grid;place-items:center;font-size:27px;font-weight:800;letter-spacing:-1px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.18);box-shadow:0 12px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .app:hover .app-icon{transform:translateY(-3px) rotate(-6deg) scale(1.06)}
+    .app-body{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+    .tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#c6bbff;padding:4px 9px;border-radius:999px;background:rgba(154,131,255,.1);border:1px solid rgba(154,131,255,.2);margin-bottom:10px}
+    .app h3{margin:0 0 6px;font-size:18px;line-height:1.3;letter-spacing:-.3px;font-weight:700}
+    .app p{margin:0 0 18px;color:#a9b4cf;font-size:14px;line-height:1.65}
+    .play{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;padding:9px 14px 9px 12px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line2);transition:background .2s,border-color .2s,transform .2s}
+    .play svg{width:16px;height:16px}
+    .play .arr{transition:transform .2s;opacity:.7}
+    .play:hover{background:#fff;color:#0b1020;border-color:#fff}
+    .play:hover .arr{transform:translate(3px,-2px);opacity:1}
+
+    /* About */
+    .about{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;border:1px solid var(--line);background:linear-gradient(150deg,rgba(24,33,60,.85),rgba(12,18,34,.9));border-radius:28px;padding:48px;overflow:hidden}
+    .about:after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(95,155,255,.18),transparent 65%);pointer-events:none}
+    .about p{color:var(--muted);margin:0;font-size:15.5px}
+    .values{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+    .value{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);transition:transform .25s,background .25s,border-color .25s}
+    .value:hover{transform:translateY(-4px);background:rgba(154,131,255,.08);border-color:rgba(154,131,255,.28)}
+    .value i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;margin-bottom:12px;font-style:normal;font-size:17px;background:rgba(95,224,189,.1);border:1px solid rgba(95,224,189,.22)}
+    .value strong{display:block;font-size:14px;font-weight:700;line-height:1.35}
+
+    /* Contact */
+    .contact{position:relative;text-align:center;padding:64px 24px;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(122,92,245,.32),transparent 70%),linear-gradient(180deg,#121a33,#0c1224);border:1px solid rgba(154,131,255,.25)}
+    .contact:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 70%);pointer-events:none}
+    .contact>*{position:relative}
+    .contact p{color:var(--muted);margin:0 auto 28px;max-width:520px;font-size:16px}
+    .mail{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:16px;border:1px solid var(--line2);background:rgba(7,11,24,.6)}
+    .mail a{padding:10px 16px;font-weight:700;color:#d8d0ff}
+    .mail a:hover{color:#fff}
+    .mail button{font:inherit;font-size:13px;font-weight:700;color:#fff;cursor:pointer;border:0;padding:10px 16px;border-radius:11px;background:linear-gradient(105deg,#7a5cf5,#3f8cff);transition:filter .2s}
+    .mail button:hover{filter:brightness(1.12)}
+
+    /* Footer */
+    footer{margin-top:96px;border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:22px}
+    .footer-links a:hover{color:#fff}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.25,1)}
+    .reveal.is-visible{opacity:1;transform:none}
+    .hero .fx{animation:fadeUp .8s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:860px){
+      .apps{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr;padding:32px;gap:30px}
+      .dock{gap:9px;padding:10px;border-radius:22px}
+      .dock a{width:48px;height:48px;border-radius:14px;font-size:18px}
+      .dock a .tip{display:none}
+    }
+    @media(max-width:560px){
+      .wrap{width:calc(100% - 28px)}
+      .nav{height:64px}
+      nav a:not(.nav-cta){display:none}
+      .hero{padding:64px 0 24px}
+      .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .stats{grid-template-columns:1fr 1fr 1fr}
+      .stat strong{font-size:24px}.stat span{font-size:11.5px}
+      section{padding-top:72px}
+      .app{padding:20px;gap:15px}
+      .app-icon{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:22px}
+      .about{padding:24px}
+      .values{grid-template-columns:1fr 1fr;gap:9px}.value{padding:14px}
+      .mail{flex-direction:column;width:100%}.mail a,.mail button{width:100%}
+      .foot{flex-direction:column;align-items:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{animation:none!important;transition:none!important}
+      .app,.reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="GurjantTech home"><span class="logo">G</span><span>GurjantTech<b>.</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-top:96px">
+    <div class="wrap">
+      <div class="eyebrow fx" style="animation-delay:.05s"><span class="dot">Indie</span>Independent Android app developer</div>
+      <h1 class="fx" style="animation-delay:.15s">Building useful apps<br>for <span class="grad">everyday life.</span></h1>
+      <p class="lead fx" style="animation-delay:.27s">GurjantTech creates creative, practical and user-friendly mobile applications designed to make everyday digital experiences simpler and better.</p>
+      <div class="hero-actions fx" style="animation-delay:.38s">
+        <a class="btn btn-primary" href="#apps">Explore our apps <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/dev?id=8676474932665421959" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5fe0bd" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1Z"/><path fill="#5f9bff" d="m16.8 8.6-3.4 3.4-9.8-9.8c.3-.2.8-.2 1.2 0l12 6.4Z"/><path fill="#ff7ac6" d="m16.8 15.4-12 6.4c-.4.2-.9.2-1.2 0l9.8-9.8 3.4 3.4Z"/><path fill="#ffc35f" d="m20.4 13.3-3.6 2.1-3.4-3.4 3.4-3.4 3.6 2.1c.9.5.9 2.1 0 2.6Z"/></svg>
+          Google Play profile
+        </a>
+      </div>
+
+      <div class="dock fx" style="animation-delay:.5s" aria-label="Quick jump to apps">
+        <a class="c1" href="#app-brainbuzz"><span class="tip">BrainBuzz</span>B</a>
+        <a class="c2" href="#app-docora"><span class="tip">Docora</span>D</a>
+        <a class="c3" href="#app-curvify"><span class="tip">Curvify</span>C</a>
+        <a class="c4" href="#app-apnamood"><span class="tip">ApnaMood</span>M</a>
+        <a class="c5 sm" href="#app-apnaqr"><span class="tip">Apna QR</span>QR</a>
+        <a class="c6 xs" href="#app-roman"><span class="tip">Roman Numerals</span>XIV</a>
+        <a class="c7" href="#app-notezia"><span class="tip">NoteZia</span>N</a>
+        <a class="c8" href="#app-radharani"><span class="tip">Radha Rani</span>R</a>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><strong>8</strong><span>Apps published</span></div>
+        <div class="stat"><strong>4</strong><span>Categories</span></div>
+        <div class="stat"><strong>Android</strong><span>Made for mobile</span></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>BrainBuzz</span><span>Docora</span><span>Curvify</span><span>ApnaMood</span><span>Apna QR</span><span>Roman Numeral Converter</span><span>NoteZia</span><span>Radha Rani</span>
+        <span>BrainBuzz</span><span>Docora</span><span>Curvify</span><span>ApnaMood</span><span>Apna QR</span><span>Roman Numeral Converter</span><span>NoteZia</span><span>Radha Rani</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Explore the collection</span>
+          <h2>Our Applications</h2>
+          <p>Discover our apps and open their Google Play listings.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter apps by category">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="productivity">Productivity</button>
+          <button data-filter="creative">Creative</button>
+          <button data-filter="lifestyle">Lifestyle</button>
+          <button data-filter="utility">Utilities</button>
+        </div>
+      </div>
+
+      <div class="apps">
+        <article class="app" id="app-brainbuzz" data-cat="creative">
+          <div class="app-icon c1" aria-hidden="true">B</div>
+          <div class="app-body">
+            <span class="tag">Brain games</span>
+            <h3>BrainBuzz: Daily Brain Games</h3>
+            <p>Play brain-training games, solve puzzles and take on daily challenges.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.app.dailybrainchallenge" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-docora" data-cat="productivity">
+          <div class="app-icon c2" aria-hidden="true">D</div>
+          <div class="app-body">
+            <span class="tag">Productivity</span>
+            <h3>Docora: PDF Reader &amp; Editor</h3>
+            <p>Read, edit, scan, convert, organize and manage your documents.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.docora.document" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-curvify" data-cat="creative">
+          <div class="app-icon c3" aria-hidden="true">C</div>
+          <div class="app-body">
+            <span class="tag">Creative</span>
+            <h3>Curvify: Photo &amp; Video Editor</h3>
+            <p>Creative photo and video editing tools. Edit anything. Export beautifully.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.app.curvify" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-apnamood" data-cat="lifestyle">
+          <div class="app-icon c4" aria-hidden="true">M</div>
+          <div class="app-body">
+            <span class="tag">Wellbeing</span>
+            <h3>ApnaMood: Tracker</h3>
+            <p>Track your mood and build awareness of your everyday feelings.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.app.apnamood" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-apnaqr" data-cat="utility">
+          <div class="app-icon c5" aria-hidden="true">QR</div>
+          <div class="app-body">
+            <span class="tag">Utility</span>
+            <h3>Apna QR: Bulk Scanner &amp; Maker</h3>
+            <p>Scan, create and manage QR codes for everyday and business needs.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-roman" data-cat="utility">
+          <div class="app-icon c6" aria-hidden="true" style="font-size:21px">XIV</div>
+          <div class="app-body">
+            <span class="tag">Utility</span>
+            <h3>Roman Numeral Converter</h3>
+            <p>Convert numbers to Roman numerals and Roman numerals back to numbers.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.app.romannumber" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-notezia" data-cat="productivity">
+          <div class="app-icon c7" aria-hidden="true">N</div>
+          <div class="app-body">
+            <span class="tag">Productivity</span>
+            <h3>NoteZia: Secure Notes Lock</h3>
+            <p>Capture quick notes, organize ideas and keep notes protected.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.appgurjant.stickynotes" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="app" id="app-radharani" data-cat="lifestyle">
+          <div class="app-icon c8" aria-hidden="true">R</div>
+          <div class="app-body">
+            <span class="tag">Devotional</span>
+            <h3>Radha Rani</h3>
+            <p>Explore devotional content and bring a moment of devotion and spirituality into your day.</p>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.radharani.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .6.6.9 1.1.6l16-9.4c.5-.3.5-1 0-1.3l-16-9.4C4.6 1.7 4 2 4 2.6Z"/></svg>Get it on Google Play <span class="arr">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about reveal">
+        <div>
+          <span class="kicker">A little about us</span>
+          <h2>About GurjantTech</h2>
+          <p>GurjantTech is an independent app development brand focused on building useful mobile products for everyday needs. We aim to create simple experiences, practical tools and thoughtful features that help people get more done with their devices.</p>
+        </div>
+        <div class="values">
+          <div class="value"><i>🧩</i><strong>Useful everyday products</strong></div>
+          <div class="value"><i>✨</i><strong>Simple user experiences</strong></div>
+          <div class="value"><i>🔁</i><strong>Continuous improvement</strong></div>
+          <div class="value"><i>📱</i><strong>Built for mobile users</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <span class="kicker">Say hello</span>
+        <h2>Get in touch</h2>
+        <p>For app support, feedback, business enquiries or suggestions — we'd love to hear from you.</p>
+        <div class="mail">
+          <a href="mailto:gtech10926@gmail.com">gtech10926@gmail.com</a>
+          <button type="button" id="copy">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year">2026</span> GurjantTech. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#apps">Apps</a>
+      <a href="mailto:gtech10926@gmail.com">Contact</a>
+      <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" target="_blank" rel="noopener noreferrer">Google Play Developer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Header background + scroll progress
+  const header = document.getElementById("top"), bar = document.getElementById("progress");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", scrollY > 10);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Reveal on scroll
+  const items = document.querySelectorAll(".app, .reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".app").forEach((c, i) => c.style.transitionDelay = `${(i % 2) * 90}ms`);
+    items.forEach(el => io.observe(el));
+  } else items.forEach(el => el.classList.add("is-visible"));
+
+  // Cursor spotlight on cards
+  document.querySelectorAll(".app").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+    card.addEventListener("transitionend", () => card.style.transitionDelay = "0ms", { once: true });
+  });
+
+  // Category filter
+  const buttons = document.querySelectorAll(".filters button");
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.toggle("active", b === btn));
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".app").forEach(card => {
+      card.classList.toggle("hidden", f !== "all" && card.dataset.cat !== f);
+      card.classList.add("is-visible");
+    });
+  }));
+
+  // Dock: jumping to an app also resets the filter so the card is visible
+  document.querySelectorAll(".dock a").forEach(a => a.addEventListener("click", () => buttons[0].click()));
+
+  // Copy email
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("gtech10926@gmail.com"); copy.textContent = "Copied ✓"; }
+    catch { location.href = "mailto:gtech10926@gmail.com"; }
+    setTimeout(() => copy.textContent = "Copy email", 1800);
+  });
+</script>
+</body>
+</html>
