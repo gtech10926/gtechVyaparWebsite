@@ -61,7 +61,7 @@
       : esc(v);
     const rows = [{ feature: "Price (one-time)", values: D.packages.map(p => O ? `${money(p.price)}${plus(p)} (was ${money(wasPrice(p))})` : money(p.price) + plus(p)) }].concat(D.comparison, [
       { feature: "Free maintenance", values: D.packages.map(free) },
-      { feature: "Care plan after free period", values: D.packages.map(fee) }
+      { feature: "Care plan after free period (optional)", values: D.packages.map(fee) }
     ]);
     const table = `
       <caption class="sr-only">Website package comparison</caption>
@@ -87,7 +87,7 @@
         <p class="pk-price"><b>${esc(money(p.price) + plus(p))}</b>${O ? `<s>${esc(money(wasPrice(p)))}</s> ` : ""}one-time</p>
         ${p.priceNote ? `<p class="pk-note">${esc(p.priceNote)}</p>` : ""}
         <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-        <p class="pk-note">${esc(free(p))} free maintenance, then ${esc(fee(p))}</p>
+        <p class="pk-note">${esc(free(p))} free maintenance. After that, a ${esc(fee(p))} care plan is <b>optional</b>, only if you want it.</p>
         ${excl.length ? `<p class="pk-excl">${excl.map(esc).join(" · ")}</p>` : ""}
         <a href="${esc(base)}#pkg-${esc(p.id)}" aria-label="View details of ${esc(p.name)}">View details →</a>
       </article>`).join("");

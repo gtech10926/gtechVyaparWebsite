@@ -29,7 +29,9 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="theme-color" content="#0b1220">
   <!-- Security: only allow resources from trusted sources -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; worker-src 'none'; manifest-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <!-- Security: refuse to be shown inside another site's frame (stops clickjacking) -->
+  <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.self.location.href); } catch (e) {} }</script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -48,7 +50,7 @@
     }
     *{box-sizing:border-box;margin:0;padding:0}
     [hidden]{display:none!important}
-    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
     body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--body);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{color:inherit;text-decoration:none}
     img{max-width:100%;display:block}
@@ -232,6 +234,71 @@
       .cmp th[scope="row"],.cmp thead th:first-child{min-width:0;width:140px;max-width:140px;box-shadow:inset -1px 0 0 var(--line)}
     }
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+    :root{--rainbow:linear-gradient(90deg,#2563eb,#7c3aed 45%,#db2777 75%,#f59e0b)}
+    @keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
+    /* ===== Top bar: floating glass pill ===== */
+    header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:12px 0 0;pointer-events:none;transition:padding .35s}
+    header .nav{pointer-events:auto;position:relative;height:64px;padding:0 10px 0 18px;border-radius:999px;
+      background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+      border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 30px rgba(79,70,229,.10),0 0 0 1px rgba(124,58,237,.08);
+      transition:height .35s,box-shadow .35s,background .35s}
+    header.scrolled{padding-top:8px;border:0}
+    header.scrolled .nav{height:56px;background:rgba(255,255,255,.86);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 40px rgba(15,23,42,.14),0 0 0 1px rgba(124,58,237,.12)}
+    header .brand{gap:10px;font-size:19px}
+    header .logo{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    header .brand:hover .logo{transform:perspective(300px) rotateY(360deg)}
+    header.scrolled .brand small{opacity:0;height:0;margin:0;overflow:hidden}
+    header .brand small{transition:opacity .3s}
+    /* scroll progress line along the bottom of the pill */
+    .nav-prog{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;border-radius:2px;overflow:hidden;pointer-events:none}
+    .nav-prog::after{content:"";position:absolute;inset:0;background:var(--rainbow);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+    header nav{gap:4px;position:relative}
+    header nav a:not(.btn){position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);transition:color .25s}
+    header nav a:not(.btn) i{font-style:normal;font-size:15px;display:none}
+    header nav a:not(.btn):hover,header nav a[aria-current="page"]{color:#4c1d95}
+    .nav-ind{position:absolute;z-index:0;top:50%;left:0;height:38px;width:0;margin-top:-19px;border-radius:999px;opacity:0;pointer-events:none;
+      background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(124,58,237,.16));box-shadow:0 0 0 1px rgba(124,58,237,.18) inset;
+      transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
+    header nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#db2777)}
+    .nav-cta{position:relative;overflow:hidden;margin-left:10px;padding:11px 18px 11px 16px!important;border-radius:999px!important;gap:8px;font-size:14.5px;
+      background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777);background-size:200% 100%;box-shadow:0 8px 22px rgba(124,58,237,.35);transition:background-position .5s,transform .25s,box-shadow .25s}
+    .nav-cta:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 12px 28px rgba(219,39,119,.35)}
+    .nav-cta::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:nav-shine 4.5s ease-in-out infinite}
+    @keyframes nav-shine{0%,70%{left:-60%}100%{left:130%}}
+    .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ct-pulse 1.8s ease-out infinite;flex:none}
+    .nav-cta em{font-style:normal;transition:transform .25s}
+    .nav-cta:hover em{transform:translateX(3px)}
+    /* hamburger that turns into an X */
+    header .menu-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid #e9e5ff;background:#fff;box-shadow:0 4px 12px rgba(79,70,229,.12);font-size:0}
+    header .menu-btn span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s,top .3s}
+    header .menu-btn span:nth-child(1){top:15px}header .menu-btn span:nth-child(2){top:21px}header .menu-btn span:nth-child(3){top:27px}
+    header .menu-btn[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+    header .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+    header .menu-btn[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+    @media (max-width:900px){
+      header{padding:10px 12px 0}
+      header.scrolled{padding-top:6px}
+      header .nav{padding:0 8px 0 14px;height:60px}
+      header.scrolled .nav{height:56px}
+      .nav-ind{display:none}
+      header nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:24px;
+        background:#fff;border:1px solid #ede9fe;box-shadow:0 24px 60px rgba(15,23,42,.18);
+        opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:50% 0;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+      header nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+      header nav a:not(.btn){padding:13px 14px;border:0;border-radius:14px;font-size:16px;gap:12px}
+      header nav a:not(.btn) i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f5f3ff}
+      header nav a:not(.btn):hover,header nav a[aria-current="page"]{background:#f5f3ff}
+      header nav a[aria-current="page"]::after{left:auto;right:16px;bottom:auto;top:50%;margin-top:-2.5px}
+      header nav.open a{animation:nav-in .4s both}
+      header nav.open a:nth-of-type(2){animation-delay:.03s}header nav.open a:nth-of-type(3){animation-delay:.06s}header nav.open a:nth-of-type(4){animation-delay:.09s}
+      header nav.open a:nth-of-type(5){animation-delay:.12s}header nav.open a:nth-of-type(6){animation-delay:.15s}header nav.open a:nth-of-type(7){animation-delay:.18s}
+      .nav-cta{margin:8px 0 0;justify-content:center;padding:14px!important;font-size:16px}
+      .nav-prog{left:22px;right:22px}
+    }
+    @keyframes nav-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    @media (max-width:600px){header .brand small{display:none}}
+    @media (prefers-reduced-motion:reduce){.nav-cta::before,.nav-cta .dot{animation:none}header nav.open a{animation:none}}
+
   </style>
 </head>
 <body>
@@ -242,16 +309,18 @@
       <img class="logo" src="../assets/logo-mark.png" alt="" width="36" height="36">
       <span>Gtech<span class="vy">Vyapar</span><small>Websites &amp; Booking Apps</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Main navigation">
-      <a href="../#services">Services</a>
-      <a href="../#work">Our Work</a>
-      <a href="./" aria-current="page">Packages</a>
-      <a href="../#products">Products</a>
-      <a href="../#process">Process</a>
-      <a href="../#faq">FAQ</a>
-      <a class="btn btn-primary" href="../#contact">Get a Quote</a>
+      <span class="nav-ind" aria-hidden="true"></span>
+      <a href="../#services"><i aria-hidden="true">🧩</i>Services</a>
+      <a href="../#work"><i aria-hidden="true">🖥️</i>Our Work</a>
+      <a href="./" aria-current="page"><i aria-hidden="true">📦</i>Packages</a>
+      <a href="../#products"><i aria-hidden="true">📱</i>Products</a>
+      <a href="../#process"><i aria-hidden="true">🚀</i>Process</a>
+      <a href="../#faq"><i aria-hidden="true">💬</i>FAQ</a>
+      <a class="btn btn-primary nav-cta" href="../#contact"><b class="dot" aria-hidden="true"></b>Get a Free Quote<em aria-hidden="true">→</em></a>
     </nav>
+    <span class="nav-prog" aria-hidden="true"></span>
   </div>
 </header>
 
@@ -352,7 +421,7 @@
         <table class="cmp" data-pkg-table><!--pkg:table-->
       <caption class="sr-only">Website package comparison</caption>
       <thead><tr><th scope="col">Feature</th><th scope="col"><small>Package A</small>Basic</th><th scope="col" class="hl"><small>Package B</small>Professional</th><th scope="col"><small>Package C</small>Business Pro</th></tr></thead>
-      <tbody><tr><th scope="row">Price (one-time)</th><td>₹7,999</td><td class="hl">₹19,999</td><td>₹49,999+</td></tr><tr><th scope="row">Ready in</th><td>48 hours</td><td class="hl">2 to 3 weeks</td><td>4 weeks or more</td></tr><tr><th scope="row">Pages</th><td>Up to 5</td><td class="hl">Up to 10</td><td>Up to 10</td></tr><tr><th scope="row">Design</th><td>Mobile responsive</td><td class="hl">Premium custom</td><td>Premium custom</td></tr><tr><th scope="row">About &amp; Services</th><td><span class="yes" role="img" aria-label="Included">✓</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Gallery</th><td>Standard</td><td class="hl">Advanced portfolio</td><td>Advanced portfolio</td></tr><tr><th scope="row">Form</th><td>Contact form</td><td class="hl">Booking / enquiry</td><td>Booking / enquiry</td></tr><tr><th scope="row">WhatsApp button &amp; social links</th><td><span class="yes" role="img" aria-label="Included">✓</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">SEO</th><td>Basic</td><td class="hl">Optimised</td><td>Optimised</td></tr><tr><th scope="row">Services &amp; pricing</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Testimonials</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Instagram integration</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Admin dashboard</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Backend &amp; database</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Customer management</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Booking management</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Available / booked dates</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">User authentication</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Reports &amp; analytics</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Free maintenance</th><td>1 month</td><td class="hl">3 months</td><td>3 months</td></tr><tr><th scope="row">Care plan after free period</th><td>₹799/month</td><td class="hl">₹1,999/month</td><td>₹4,999/month</td></tr></tbody>
+      <tbody><tr><th scope="row">Price (one-time)</th><td>₹7,999</td><td class="hl">₹19,999</td><td>₹49,999+</td></tr><tr><th scope="row">Ready in</th><td>48 hours</td><td class="hl">2 to 3 weeks</td><td>4 weeks or more</td></tr><tr><th scope="row">Pages</th><td>Up to 5</td><td class="hl">Up to 10</td><td>Up to 10</td></tr><tr><th scope="row">Design</th><td>Mobile responsive</td><td class="hl">Premium custom</td><td>Premium custom</td></tr><tr><th scope="row">About &amp; Services</th><td><span class="yes" role="img" aria-label="Included">✓</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Gallery</th><td>Standard</td><td class="hl">Advanced portfolio</td><td>Advanced portfolio</td></tr><tr><th scope="row">Form</th><td>Contact form</td><td class="hl">Booking / enquiry</td><td>Booking / enquiry</td></tr><tr><th scope="row">WhatsApp button &amp; social links</th><td><span class="yes" role="img" aria-label="Included">✓</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">SEO</th><td>Basic</td><td class="hl">Optimised</td><td>Optimised</td></tr><tr><th scope="row">Services &amp; pricing</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Testimonials</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Instagram integration</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="yes" role="img" aria-label="Included">✓</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Admin dashboard</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Backend &amp; database</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Customer management</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Booking management</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Available / booked dates</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">User authentication</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Reports &amp; analytics</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td class="hl"><span class="no" role="img" aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included">✓</span></td></tr><tr><th scope="row">Free maintenance</th><td>1 month</td><td class="hl">3 months</td><td>3 months</td></tr><tr><th scope="row">Care plan after free period (optional)</th><td>₹799/month</td><td class="hl">₹1,999/month</td><td>₹4,999/month</td></tr></tbody>
 <!--/pkg:table--></table>
       </div>
       <p class="foot-note" data-text="comparisonFootnote">Domain, hosting and third-party services are billed separately unless agreed otherwise.</p>
@@ -472,8 +541,7 @@
 <script src="../assets/packages-data.js"></script>
 <script src="../assets/packages.js"></script>
 <script>
-  // Anti-clickjacking: refuse to run inside another site's frame
-  if (window.top !== window.self) { try { window.top.location = window.self.location; } catch { document.documentElement.style.display = "none"; } }
+  // Anti-clickjacking guard is in <head>, so it runs before anything is shown
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -486,7 +554,27 @@
     const open = nav.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", open);
   });
-  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); }));
+  const closeMenu = () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); };
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
+  document.addEventListener("click", e => { if (nav.classList.contains("open") && !header.contains(e.target)) closeMenu(); });
+
+  // Top bar: scroll progress and sliding hover pill (rests on the current page)
+  (() => {
+    const prog = header.querySelector(".nav-prog"), ind = nav.querySelector(".nav-ind");
+    const cur = nav.querySelector('a[aria-current="page"]');
+    const moveTo = a => {
+      if (!a || innerWidth <= 900) { ind.style.opacity = 0; return; }
+      ind.style.width = a.offsetWidth + "px"; ind.style.transform = `translateX(${a.offsetLeft}px)`; ind.style.opacity = 1;
+    };
+    let ticking = false;
+    const frame = () => { ticking = false; const max = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max) : 0); };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener("resize", () => moveTo(cur));
+    nav.querySelectorAll("a:not(.btn)").forEach(l => l.addEventListener("pointerenter", () => moveTo(l)));
+    nav.addEventListener("pointerleave", () => moveTo(cur));
+    moveTo(cur); frame();
+  })();
 
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
