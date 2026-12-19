@@ -24,7 +24,7 @@ const blocks = {
     "maint-notIncluded": B.maintList("notIncluded"),
     "maint-chargedSeparately": B.maintList("chargedSeparately")
   },
-  "index.html": { teaser: B.teaser("packages/") }
+  // index.html links to the packages page instead of showing a teaser
 };
 
 let failed = false;
