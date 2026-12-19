@@ -858,6 +858,9 @@
     .cf-dots{display:flex;gap:8px;background:#f8fafc;border:1px solid #eef0f7;padding:5px;border-radius:999px}
     .cf-dots button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
     .cf-dots button[aria-selected="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+    .cf-play{width:36px;height:36px;border-radius:50%;border:1px solid #e0e7ff;background:#fff;color:#4338ca;font-size:12px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+    .cf-play:hover{background:#eef2ff}
+    .cf-play:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
     .cf-arrow:focus-visible,.cf-dots button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
 
     @media (max-width:900px){
@@ -1513,6 +1516,7 @@
             <button role="tab" aria-label="Photography" data-go="3"><span>Photography</span></button>
           </div>
           <button class="cf-arrow" data-dir="1" aria-label="Next sample">→</button>
+          <button class="cf-play" type="button" aria-label="Pause slideshow">❚❚</button>
         </div>
       </div>
     </div>
@@ -2172,10 +2176,10 @@
   (() => {
     const cf = document.querySelector(".cf"); if (!cf) return;
     const stage = cf.querySelector(".cf-stage"), slides = [...cf.querySelectorAll(".cf-slide")], tabs = [...cf.querySelectorAll(".cf-dots button")];
-    const n = slides.length; let cur = 0;
+    const n = slides.length; let cur = 0, last = Date.now();
     const fitH = () => { const h = slides[cur].offsetHeight; if (h) stage.style.setProperty("--cf-h", h + 40 + "px"); };
     const go = i => {
-      cur = (i + n) % n;
+      cur = (i + n) % n; last = Date.now();
       slides.forEach((s, k) => {
         let d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
         s.dataset.pos = Math.max(-2, Math.min(2, d));
@@ -2200,6 +2204,23 @@
     addEventListener("resize", fitH);
     addEventListener("load", fitH);
     go(0);
+    // Autoplay: next sample every 7 s while the carousel is on screen. Pauses while the mouse
+    // is over it or keyboard focus is inside it; the pause button stops it (off for reduced motion).
+    const pb = cf.querySelector(".cf-play");
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = false;
+    const setPlay = on => {
+      playing = on; last = Date.now();
+      if (pb) { pb.textContent = on ? "❚❚" : "▶"; pb.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow"); }
+    };
+    setPlay(playing);
+    pb?.addEventListener("click", () => setPlay(!playing));
+    cf.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; });
+    cf.addEventListener("pointerleave", () => { hover = false; last = Date.now(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = Date.now(); }, { threshold: .4 }).observe(cf);
+    setInterval(() => {
+      if (!playing || !seen || hover || document.hidden || cf.querySelector(":focus-visible:not(.cf-play)")) { last = Date.now(); return; }
+      if (Date.now() - last >= 7000) go(cur + 1);
+    }, 500);
   })();
 
   // Food sample: restaurant ⇄ café screenshots (auto-switches; buttons pick one)
