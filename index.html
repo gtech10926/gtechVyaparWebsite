@@ -1169,6 +1169,36 @@
     @media (max-width:600px){header .brand small{display:none}}
     @media (prefers-reduced-motion:reduce){.nav-cta::before,.nav-cta .dot{animation:none}header nav.open a{animation:none}}
 
+    /* GymMunim: about our gym software */
+    #gymmunim{background:linear-gradient(180deg,#f5f8ff 0%,#fff 100%);overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+    .gm-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .gm-brand .gm-logo{width:46px;height:46px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+    .gm-brand strong{display:block;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+    .gm-brand small{font-size:12.5px;color:var(--muted)}
+    #gymmunim h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
+    .gm-tag{font-size:19px;font-weight:700;color:var(--brand);margin-bottom:16px}
+    .gm-lead{font-size:17px;margin-bottom:22px}
+    .gm-hooks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .gm-hooks span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink-2);box-shadow:var(--shadow)}
+    .gm-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+    .gm-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+    .gm-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .gm-phones{position:relative;height:540px}
+    .gm-phone{position:absolute;width:230px;border-radius:30px;background:var(--ink);padding:8px;box-shadow:var(--shadow-lg)}
+    .gm-phone img{border-radius:23px;width:100%;height:auto}
+    .gm-phone.p1{left:50%;top:0;transform:translateX(-50%);z-index:3}
+    .gm-phone.p2{left:2%;top:70px;transform:rotate(-7deg) scale(.88);z-index:2}
+    .gm-phone.p3{right:2%;top:70px;transform:rotate(7deg) scale(.88);z-index:1}
+    .gm-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+    .gm-feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .gm-feat i{font-style:normal;font-size:24px;display:block;margin-bottom:10px}
+    .gm-feat h3{font-size:17px;margin-bottom:6px}
+    .gm-feat p{font-size:14.5px}
+    .gm-note{margin-top:28px;text-align:center;font-size:14.5px;color:var(--muted)}
+    @media (max-width:1024px){.gm-feats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:900px){.gm-grid{grid-template-columns:1fr;gap:40px}.gm-phones{height:470px}.gm-phone{width:200px}}
+    @media (max-width:600px){.gm-feats{grid-template-columns:1fr}.gm-phones{height:400px}.gm-phone{width:170px}.gm-phone.p2{left:-4%}.gm-phone.p3{right:-4%}}
   </style>
 </head>
 <body>
@@ -1184,6 +1214,7 @@
       <span class="nav-ind" aria-hidden="true"></span>
       <a href="#services" data-spy="services"><i aria-hidden="true">🧩</i>Services</a>
       <a href="#work" data-spy="work"><i aria-hidden="true">🖥️</i>Our Work</a>
+      <a href="#gymmunim" data-spy="gymmunim"><i aria-hidden="true">🏋️</i>GymMunim</a>
       <a href="packages/" data-spy="packages"><i aria-hidden="true">📦</i>Packages</a>
       <a href="#products" data-spy="products"><i aria-hidden="true">📱</i>Products</a>
       <a href="#process" data-spy="process"><i aria-hidden="true">🚀</i>Process</a>
@@ -1210,7 +1241,7 @@
       <div>
         <div class="pill"><b>New</b>Ready-made SaaS for gyms &amp; studios</div>
         <h1>Websites &amp; booking apps <span>for any food business, salons, gyms and studios.</span></h1>
-        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymFlow, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>, ready in just 48 hours.</p>
+        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymMunim, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>, ready in just 48 hours.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Share your requirement <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#work">See live samples</a>
@@ -1229,7 +1260,7 @@
               <img class="on" src="assets/photography-desktop.jpg" alt="Photography studio sample website, home page" decoding="async">
               <img data-src="assets/salon-desktop.jpg" alt="Salon and spa sample website, home page" decoding="async">
               <img data-src="assets/restaurant-desktop.jpg" alt="Restaurant sample website, home page" decoding="async">
-              <img data-src="assets/gymflow-dashboard.jpg" alt="GymFlow gym software, owner dashboard" decoding="async">
+              <img data-src="assets/gymflow-dashboard.jpg" alt="GymMunim gym software, owner dashboard" decoding="async">
             </div>
           </div>
           <div class="mock m2">
@@ -1238,14 +1269,14 @@
               <img class="on" src="assets/photography-gallery.jpg" alt="Photography sample website, portfolio gallery" decoding="async">
               <img data-src="assets/salon-services.jpg" alt="Salon sample website, services and prices" decoding="async">
               <img data-src="assets/restaurant-dishes.jpg" alt="Restaurant sample website, menu dishes" decoding="async">
-              <img data-src="assets/gym-attendance.jpg" alt="GymFlow gym software, attendance screen" decoding="async">
+              <img data-src="assets/gym-attendance.jpg" alt="GymMunim gym software, attendance screen" decoding="async">
             </div>
           </div>
           <div class="phone"><div class="phone-screen rot">
             <img class="on" src="assets/photography-mobile.jpg" alt="Photography sample website on a phone" decoding="async">
             <img data-src="assets/salon-mobile.jpg" alt="Salon sample website on a phone" decoding="async">
             <img data-src="assets/restaurant-mobile.jpg" alt="Restaurant sample website on a phone" decoding="async">
-            <img data-src="assets/gym-mobile.jpg" alt="GymFlow gym software on a phone" decoding="async">
+            <img data-src="assets/gymmunim-dashboard.jpg" alt="GymMunim gym software on a phone" decoding="async">
           </div></div>
         </div>
       </div>
@@ -1257,7 +1288,7 @@
     <div class="wrap">
       <div class="stat"><strong>8+ apps · 2 sites</strong><span>Live on Google Play &amp; the web</span></div>
       <div class="stat"><strong>Web + Android</strong><span>One team · iOS on request</span></div>
-      <div class="stat"><strong>GymFlow SaaS</strong><span>Ready-made gym software</span></div>
+      <div class="stat"><strong>GymMunim SaaS</strong><span>Ready-made gym software</span></div>
       <div class="stat"><strong>24 hours</strong><span>Reply to every enquiry</span></div>
     </div>
   </div>
@@ -1316,12 +1347,12 @@
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p4" aria-labelledby="svx-t4" style="--g1:#f59e0b;--g2:#ec4899">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymflow.app/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymFlow gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymFlow · ready-made</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · ready-made</span></div>
             <div class="svx-txt">
               <h3>SaaS Solutions</h3>
               <p>Ready-to-use and custom cloud software — members, billing, bookings and dashboards.</p>
               <ul><li>Gym &amp; studio management</li><li>Admin dashboards</li><li>Custom SaaS on request</li></ul>
-              <a class="svx-link" href="#contact" data-project="Gym management SaaS">See GymFlow <span aria-hidden="true">→</span></a>
+              <a class="svx-link" href="#gymmunim">See GymMunim <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p5" aria-labelledby="svx-t5" style="--g1:#db2777;--g2:#7c3aed">
@@ -1446,14 +1477,14 @@
               <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/salonWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a><a class="btn btn-outline" href="#contact" data-project="Salon website">I want this →</a></div>
             </div>
           </article>
-          <article class="cf-slide" data-i="2" style="--a1:#2563eb;--a2:#14b8a6" aria-roledescription="slide" aria-label="3 of 4: GymFlow — Gym Management SaaS">
+          <article class="cf-slide" data-i="2" style="--a1:#2563eb;--a2:#14b8a6" aria-roledescription="slide" aria-label="3 of 4: GymMunim — Gym Management SaaS">
             <div class="cf-device">
-              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymflow.app/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymFlow dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
-              <div class="cf-phone"><img src="assets/gym-mobile.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymMunim dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
+              <div class="cf-phone"><img src="assets/gymmunim-dashboard.jpg" alt="" loading="lazy" decoding="async"></div>
             </div>
             <div class="cf-info">
               <div class="tagrow"><span class="tag">SaaS</span><span class="tag alt">Gym &amp; Fitness</span></div>
-              <h3>GymFlow — Gym Management SaaS</h3>
+              <h3>GymMunim — Gym Management SaaS</h3>
               <p>A complete web platform to run your gym — manage members, plans and payments from one simple dashboard.</p>
               <ul class="cf-feat"><li>Member management</li><li>Plans &amp; renewals</li><li>Payments &amp; collections</li><li>Attendance tracking</li><li>Automatic expiry reminders</li><li>Revenue reports</li></ul>
               <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer">Try live demo ↗</a><a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">I want this →</a></div><p class="demo-note">No sign-up needed: on the demo sign-in screen, choose a sample account (gym owner, front desk staff or admin).</p>
@@ -1478,12 +1509,56 @@
           <div class="cf-dots" role="tablist" aria-label="Choose a sample">
             <button role="tab" aria-label="Food Business" data-go="0"><span>Food</span></button>
             <button role="tab" aria-label="Salon &amp; Spa" data-go="1"><span>Salon</span></button>
-            <button role="tab" aria-label="GymFlow" data-go="2"><span>Gym</span></button>
+            <button role="tab" aria-label="GymMunim" data-go="2"><span>Gym</span></button>
             <button role="tab" aria-label="Photography" data-go="3"><span>Photography</span></button>
           </div>
           <button class="cf-arrow" data-dir="1" aria-label="Next sample">→</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ABOUT GYMMUNIM: our own gym management software -->
+  <section id="gymmunim" aria-labelledby="gm-title">
+    <div class="wrap">
+      <div class="gm-grid">
+        <div class="reveal">
+          <span class="kicker">Our gym software</span>
+          <div class="gm-brand">
+            <span class="gm-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>
+            <div><strong>GymMunim</strong><small>Gym Management Software · Powered by GTECHVYAPAR</small></div>
+          </div>
+          <h2 id="gm-title">Run your whole gym from one screen</h2>
+          <p class="gm-tag">“Munim ji ko sab pata hai.”</p>
+          <p class="gm-lead">Like a trusted munim keeping the accounts, GymMunim knows who joined, who paid, whose plan ends this week and how much your gym earned this month. Members, payments, check-ins and reminders in one place, made for gyms in India.</p>
+          <div class="gm-hooks" aria-label="Questions GymMunim answers">
+            <span>Aapka gym kitna kama raha hai?</span><span>Kaun fees bhool gaya?</span><span>Gym mein paisa chhupa hai.</span>
+          </div>
+          <div class="gm-status">Launching soon · now taking our first pilot gyms</div>
+          <div class="gm-actions">
+            <a class="btn btn-primary" href="#contact" data-project="Gym management SaaS">Book a free GymMunim demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-wa" href="#contact" data-wa="Hi GtechVyapar! I run a gym and would like to know more about GymMunim." data-wa-only hidden>Ask on WhatsApp</a>
+          </div>
+        </div>
+        <div class="gm-phones reveal" aria-hidden="true">
+          <div class="gm-phone p2"><img src="assets/gymmunim-attendance.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
+          <div class="gm-phone p3"><img src="assets/gymmunim-reminders.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
+          <div class="gm-phone p1"><img src="assets/gymmunim-dashboard.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+
+      <div class="gm-feats reveal">
+        <div class="gm-feat"><i aria-hidden="true">👥</i><h3>Members</h3><p>Add members with photo, phone and emergency contact. Each gets a member number, and duplicate phone numbers are flagged.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📅</i><h3>Plans &amp; renewals</h3><p>Sell, renew, freeze or extend memberships. Expiring, grace and expired plans are tracked for you.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">💳</i><h3>Payments &amp; receipts</h3><p>Record cash, UPI or card at the desk and give a numbered receipt. Pending dues are never forgotten.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📲</i><h3>QR check-in</h3><p>Members scan their QR card at the desk. Staff see straight away if a plan has expired, is on hold or has dues.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🔔</i><h3>Renewal reminders</h3><p>Reminder emails go out by themselves. WhatsApp messages are ready for staff to send with one tap.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📊</i><h3>Business health</h3><p>A score out of 100, “GymMunim recommends” next steps, and revenue, retention and attendance compared with last period.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🧾</i><h3>Reports &amp; export</h3><p>Collections, dues, expiring plans, new members and attendance, by day or by branch. Export to CSV.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🔁</i><h3>Easy switch</h3><p>Moving from a register or another app? Import members from Excel or CSV, and undo the import within 7 days.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🏢</i><h3>Staff &amp; branches</h3><p>Separate logins for owner, manager and front desk, and one account for all your branches. Install it on any phone, no app store needed.</p></div>
+      </div>
+      <p class="gm-note">Your members' data belongs to your gym: our team only sees totals, never names, phone numbers or payments.</p>
     </div>
   </section>
 
@@ -1770,7 +1845,7 @@
         <span class="kicker">Who's behind GtechVyapar</span>
         <h2>Hi, I'm [Your name].</h2>
         <p>I started GtechVyapar because [one line: why you started, e.g. most local businesses I know lose customers because they can't be found or booked online].</p>
-        <p>I've built and published 8 Android apps of my own and GymFlow, a gym management platform. Now I build websites and booking apps for salons, gyms, studios and restaurants.</p>
+        <p>I've built and published 8 Android apps of my own and GymMunim, a gym management platform. Now I build websites and booking apps for salons, gyms, studios and restaurants.</p>
         <p>Based in Bangalore, serving clients across India. You'll talk to me directly, from the first call to launch.</p>
         <a class="btn btn-primary" href="#contact">Book a free 15-min call →</a>
       </div>
@@ -1822,7 +1897,7 @@
       <div class="faq reveal">
         <details><summary>Can you build a website like your samples for my business?</summary><p>Yes. Our photography, salon, restaurant and gym samples can be customised with your name, logo, photos, colours and features — or we can build something completely new from your requirement.</p></details>
         <details><summary>Do you build both Android and iOS apps?</summary><p>Android is our core: we have 8 apps of our own live on Google Play. iOS apps are available on request, built cross-platform so you get both from one project. We publish them under your own account.</p></details>
-        <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymFlow for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
+        <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymMunim for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
         <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. Mobile apps and SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
         <details><summary>How fast can my website be ready?</summary><p>Our Basic website is ready in just 48 hours once we have your content (text, photos and logo). Professional websites typically take 2 to 3 weeks and Business Pro 4 weeks or more. See our <a href="packages/">website packages</a>.</p></details>
         <details><summary>Do you provide support after launch?</summary><p>Yes. Every website package includes free maintenance after launch. After that, an optional monthly care plan (from <span data-min-fee>₹799/month</span>) covers updates, backups, security and small fixes. New features are quoted separately.</p></details>
@@ -1923,6 +1998,7 @@
     <nav aria-label="Footer">
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
+      <a href="#gymmunim">GymMunim</a>
       <a href="packages/">Packages</a>
       <a href="#contact">Contact</a>
       <a href="privacy/">Privacy</a>
@@ -1994,8 +2070,8 @@
 
   // Hero: show one sample website at a time — big window, small window and phone each show a different page of it
   (() => {
-    const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymflow.app/dashboard"];
-    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymflow.app/attendance"];
+    const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymmunim.gtechvyapar.in/dashboard"];
+    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymmunim.gtechvyapar.in/attendance"];
     const [m1, m2] = document.querySelectorAll(".hero-visual .mock");
     const phone = document.querySelector(".hero-visual .phone-screen");
     if (!m1 || !m2 || !phone || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
