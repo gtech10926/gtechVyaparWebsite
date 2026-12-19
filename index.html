@@ -2204,7 +2204,7 @@
     addEventListener("resize", fitH);
     addEventListener("load", fitH);
     go(0);
-    // Autoplay: next sample every 7 s while the carousel is on screen. Pauses while the mouse
+    // Autoplay: next sample every 3 s while the carousel is on screen. Pauses while the mouse
     // is over it or keyboard focus is inside it; the pause button stops it (off for reduced motion).
     const pb = cf.querySelector(".cf-play");
     let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = false;
@@ -2219,7 +2219,7 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = Date.now(); }, { threshold: .4 }).observe(cf);
     setInterval(() => {
       if (!playing || !seen || hover || document.hidden || cf.querySelector(":focus-visible:not(.cf-play)")) { last = Date.now(); return; }
-      if (Date.now() - last >= 7000) go(cur + 1);
+      if (Date.now() - last >= 3000) go(cur + 1);
     }, 500);
   })();
 
