@@ -785,7 +785,7 @@
       background:linear-gradient(180deg,transparent 55%,rgba(255,255,255,.9)),var(--pv) top/cover no-repeat,#eef2ff;border-bottom:1px solid #eef0f7}
     .pk3d .pk-mini:nth-child(1){--pv:url(assets/food-restaurant-desktop.jpg)}
     .pk3d .pk-mini:nth-child(2){--pv:url(assets/salon-desktop.jpg)}
-    .pk3d .pk-mini:nth-child(3){--pv:url(assets/gymflow-dashboard.jpg)}
+    .pk3d .pk-mini:nth-child(3){--pv:url(assets/gymmunim-desktop-dashboard.jpg)}
     .pk3d .pk-mini .pk-ribbon{z-index:3}
     .pk3d .pk-mini .pk-price b{font-size:30px;background:linear-gradient(90deg,#0b1220,#5b21b6);-webkit-background-clip:text;background-clip:text;color:transparent}
     .pk3d .pk-mini.featured .pk-price b{background-image:linear-gradient(90deg,#2563eb,#db2777)}
@@ -1187,12 +1187,33 @@
     .gm-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;margin-bottom:22px}
     .gm-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
     .gm-actions{display:flex;flex-wrap:wrap;gap:12px}
-    .gm-phones{position:relative;height:540px}
-    .gm-phone{position:absolute;width:230px;border-radius:30px;background:var(--ink);padding:8px;box-shadow:var(--shadow-lg)}
-    .gm-phone img{border-radius:23px;width:100%;height:auto}
-    .gm-phone.p1{left:50%;top:0;transform:translateX(-50%);z-index:3}
-    .gm-phone.p2{left:2%;top:70px;transform:rotate(-7deg) scale(.88);z-index:2}
-    .gm-phone.p3{right:2%;top:70px;transform:rotate(7deg) scale(.88);z-index:1}
+    .gm-show{position:relative;padding:40px 0 64px}
+    .gm-glow{position:absolute;inset:6% 4% 14%;background:radial-gradient(closest-side,rgba(37,99,235,.28),rgba(124,58,237,.16) 55%,transparent);filter:blur(30px);z-index:0}
+    .gm-monitor{position:relative;z-index:1;width:92%}
+    .gm-screen{background:#0b1220;border-radius:16px;padding:10px;box-shadow:0 30px 70px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.12);border:1px solid #1e293b}
+    .gm-bar{height:26px;background:#f1f5f9;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:5px;padding:0 10px}
+    .gm-bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+    .gm-bar i:first-child{background:#f87171}.gm-bar i:nth-child(2){background:#fbbf24}.gm-bar i:nth-child(3){background:#34d399}
+    .gm-url{margin-left:8px;font-size:11px;color:var(--muted);background:#fff;border-radius:5px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .gm-shots{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:0 0 8px 8px;background:#f8fafc}
+    .gm-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s}
+    .gm-shots img.on{opacity:1}
+    .gm-stand{width:22%;height:34px;margin:0 auto;background:linear-gradient(180deg,#cbd5e1,#e2e8f0);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);position:relative}
+    .gm-stand::after{content:"";position:absolute;left:-40%;right:-40%;bottom:-8px;height:9px;border-radius:6px;background:#cbd5e1;box-shadow:0 10px 20px rgba(15,23,42,.15)}
+    .gm-mob{position:absolute;z-index:3;right:0;bottom:30px;width:26%;max-width:150px;border-radius:24px;background:#0b1220;padding:6px;box-shadow:0 24px 50px rgba(15,23,42,.35)}
+    .gm-mob img{border-radius:18px;width:100%;height:auto}
+    .gm-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow-lg);animation:gmfloat 5s ease-in-out infinite}
+    .gm-chip i{font-style:normal;font-size:20px}
+    .gm-chip b{display:block;font-size:13px;color:var(--ink);line-height:1.2}
+    .gm-chip small{font-size:11.5px;color:var(--muted)}
+    .gm-chip.c1{left:-24px;top:-38px}
+    .gm-chip.c2{left:8%;bottom:70px;animation-delay:-2.5s}
+    @keyframes gmfloat{50%{transform:translateY(-8px)}}
+    .gm-tabs{position:absolute;left:0;bottom:0;display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+    .gm-tabs button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+    .gm-tabs button.on{background:var(--brand);color:#fff}
+    .gm-tabs button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){.gm-chip{animation:none}.gm-shots img{transition:none}}
     .gm-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
     .gm-feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
     .gm-feat i{font-style:normal;font-size:24px;display:block;margin-bottom:10px}
@@ -1200,8 +1221,8 @@
     .gm-feat p{font-size:14.5px}
     .gm-note{margin-top:28px;text-align:center;font-size:14.5px;color:var(--muted)}
     @media (max-width:1024px){.gm-feats{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:900px){.gm-grid{grid-template-columns:1fr;gap:40px}.gm-phones{height:470px}.gm-phone{width:200px}}
-    @media (max-width:600px){.gm-feats{grid-template-columns:1fr}.gm-phones{height:400px}.gm-phone{width:170px}.gm-phone.p2{left:-4%}.gm-phone.p3{right:-4%}}
+    @media (max-width:900px){.gm-grid{grid-template-columns:1fr;gap:40px}}
+    @media (max-width:600px){.gm-feats{grid-template-columns:1fr}.gm-chip{display:none}.gm-mob{width:30%;bottom:40px}.gm-tabs button{padding:6px 10px;font-size:12px}}
   </style>
 </head>
 <body>
@@ -1263,7 +1284,7 @@
               <img class="on" src="assets/photography-desktop.jpg" alt="Photography studio sample website, home page" decoding="async">
               <img data-src="assets/salon-desktop.jpg" alt="Salon and spa sample website, home page" decoding="async">
               <img data-src="assets/restaurant-desktop.jpg" alt="Restaurant sample website, home page" decoding="async">
-              <img data-src="assets/gymflow-dashboard.jpg" alt="GymMunim gym software, owner dashboard" decoding="async">
+              <img data-src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software, owner dashboard" decoding="async">
             </div>
           </div>
           <div class="mock m2">
@@ -1272,7 +1293,7 @@
               <img class="on" src="assets/photography-gallery.jpg" alt="Photography sample website, portfolio gallery" decoding="async">
               <img data-src="assets/salon-services.jpg" alt="Salon sample website, services and prices" decoding="async">
               <img data-src="assets/restaurant-dishes.jpg" alt="Restaurant sample website, menu dishes" decoding="async">
-              <img data-src="assets/gym-attendance.jpg" alt="GymMunim gym software, attendance screen" decoding="async">
+              <img data-src="assets/gymmunim-desktop-members.jpg" alt="GymMunim gym software, members list" decoding="async">
             </div>
           </div>
           <div class="phone"><div class="phone-screen rot">
@@ -1350,7 +1371,7 @@
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p4" aria-labelledby="svx-t4" style="--g1:#f59e0b;--g2:#ec4899">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · ready-made</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · ready-made</span></div>
             <div class="svx-txt">
               <h3>SaaS Solutions</h3>
               <p>Ready-to-use and custom cloud software — members, billing, bookings and dashboards.</p>
@@ -1482,7 +1503,7 @@
           </article>
           <article class="cf-slide" data-i="2" style="--a1:#2563eb;--a2:#14b8a6" aria-roledescription="slide" aria-label="3 of 4: GymMunim — Gym Management SaaS">
             <div class="cf-device">
-              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymMunim dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
+              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
               <div class="cf-phone"><img src="assets/gymmunim-dashboard.jpg" alt="" loading="lazy" decoding="async"></div>
             </div>
             <div class="cf-info">
@@ -1544,10 +1565,25 @@
             <a class="btn btn-wa" href="#contact" data-wa="Hi GtechVyapar! I run a gym and would like to know more about GymMunim." data-wa-only hidden>Ask on WhatsApp</a>
           </div>
         </div>
-        <div class="gm-phones reveal" aria-hidden="true">
-          <div class="gm-phone p2"><img src="assets/gymmunim-attendance.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
-          <div class="gm-phone p3"><img src="assets/gymmunim-reminders.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
-          <div class="gm-phone p1"><img src="assets/gymmunim-dashboard.jpg" alt="" width="540" height="1080" loading="lazy" decoding="async"></div>
+        <div class="gm-show reveal">
+          <div class="gm-glow" aria-hidden="true"></div>
+          <div class="gm-monitor">
+            <div class="gm-screen">
+              <div class="gm-bar" aria-hidden="true"><i></i><i></i><i></i><span class="gm-url">gymmunim.gtechvyapar.in/dashboard</span></div>
+              <div class="gm-shots">
+                <img class="on" src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim dashboard on a computer: gym business health score and GymMunim recommends" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/gymmunim-desktop-members.jpg" alt="GymMunim members list with plan, status, expiry date, dues and last visit" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/gymmunim-desktop-payments.jpg" alt="GymMunim payments screen with collections, receipts and pending dues" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="gm-stand" aria-hidden="true"></div>
+          </div>
+          <div class="gm-mob"><img src="assets/gymmunim-dashboard.jpg" alt="GymMunim on a phone" width="540" height="1080" loading="lazy" decoding="async"></div>
+          <div class="gm-chip c1" aria-hidden="true"><i>🔔</i><span><b>Renewal reminders</b><small>Emails go out by themselves</small></span></div>
+          <div class="gm-chip c2" aria-hidden="true"><i>📲</i><span><b>QR check-in</b><small>Scan at the front desk</small></span></div>
+          <div class="gm-tabs" role="group" aria-label="Show GymMunim screen">
+            <button type="button" class="on" aria-pressed="true">Dashboard</button><button type="button" aria-pressed="false">Members</button><button type="button" aria-pressed="false">Payments</button>
+          </div>
         </div>
       </div>
 
@@ -2072,10 +2108,27 @@
     reveals.forEach(el => io.observe(el));
   } else reveals.forEach(el => el.classList.add("in"));
 
+  // GymMunim: the monitor shows dashboard, members and payments in turn; tabs pick one
+  (() => {
+    const box = document.querySelector(".gm-show"); if (!box) return;
+    const imgs = [...box.querySelectorAll(".gm-shots img")], tabs = [...box.querySelectorAll(".gm-tabs button")], url = box.querySelector(".gm-url");
+    const paths = ["dashboard", "members", "payments"];
+    let cur = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+    const show = i => {
+      cur = i;
+      imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+      tabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-pressed", k === i); });
+      if (url) url.textContent = "gymmunim.gtechvyapar.in/" + paths[i];
+    };
+    tabs.forEach((t, k) => t.addEventListener("click", () => { auto = false; show(k); }));
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+    setInterval(() => { if (auto && seen && !document.hidden) show((cur + 1) % imgs.length); }, 3500);
+  })();
+
   // Hero: show one sample website at a time — big window, small window and phone each show a different page of it
   (() => {
     const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymmunim.gtechvyapar.in/dashboard"];
-    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymmunim.gtechvyapar.in/attendance"];
+    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymmunim.gtechvyapar.in/members"];
     const [m1, m2] = document.querySelectorAll(".hero-visual .mock");
     const phone = document.querySelector(".hero-visual .phone-screen");
     if (!m1 || !m2 || !phone || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
