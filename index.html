@@ -161,7 +161,7 @@
     .frame iframe{z-index:1}
 
     /* Trust strip */
-    .strip{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+    .strip{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
     .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
     .stat strong{display:block;font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
     .stat span{font-size:14px}
@@ -363,21 +363,23 @@
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
     /* ===== Ribbons ===== */
-    .tape{position:relative;padding:36px 0;overflow:hidden}
-    .tape-band{display:flex;overflow:hidden;white-space:nowrap;padding:16px 0;box-shadow:0 10px 30px rgba(15,23,42,.15)}
-    .tape-band.a{background:linear-gradient(90deg,#2563eb,#4f46e5);transform:rotate(-2deg) scale(1.03);position:relative;z-index:2}
-    .tape-band.b{background:var(--ink);transform:rotate(1.6deg) scale(1.03);margin-top:-46px;opacity:.95}
-    .tape-track{display:flex;flex:none;gap:0;animation:tape 32s linear infinite}
-    .tape-band.b .tape-track{animation-direction:reverse;animation-duration:40s}
-    .tape-track span{display:flex;align-items:center;gap:22px;padding-right:22px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase}
-    .tape-band.b .tape-track span{font-size:16px;color:#cbd5e1;font-weight:700}
-    .tape-track span::after{content:"✦";color:#fde047;font-size:16px}
+    .tape{position:relative;padding:32px 0;overflow:hidden;display:grid;gap:14px;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .tape-band{display:flex;overflow:hidden;white-space:nowrap;padding:6px 0}
+    .tape-track{display:flex;flex:none;animation:tape 38s linear infinite}
+    .tape-band.b .tape-track{animation-direction:reverse;animation-duration:46s}
+    .tape:hover .tape-track{animation-play-state:paused}
+    .tape-track span{display:inline-flex;align-items:center;gap:10px;margin-right:14px;padding:10px 20px 10px 10px;border-radius:999px;background:#fff;border:1px solid #e5e7f5;box-shadow:0 6px 18px rgba(79,70,229,.08);color:var(--ink);font-weight:700;font-size:16px}
+    .tape-track span i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff}
+    .tape-band.a .tape-track span i{background:linear-gradient(135deg,#2563eb,#7c3aed);border:0;color:#fff;font-size:16px}
+    .tape-band.b .tape-track span{background:#f8faff;box-shadow:none;color:var(--ink-2);font-weight:600;font-size:15px;padding:8px 18px 8px 8px}
+    .tape-band.b .tape-track span i{width:30px;height:30px;font-size:15px}
     @keyframes tape{to{transform:translateX(-100%)}}
 
     .corner{position:absolute;top:22px;right:-46px;z-index:3;width:190px;text-align:center;transform:rotate(45deg);background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 0;box-shadow:0 6px 16px rgba(239,68,68,.35)}
     .corner.teal{background:linear-gradient(90deg,#0ea5a4,#2563eb);box-shadow:0 6px 16px rgba(37,99,235,.35)}
     .case{position:relative}
-    @media (max-width:600px){.tape-track span{font-size:16px}.corner{top:16px;right:-52px;font-size:11px}}
+    @media (max-width:600px){.tape-track span{font-size:14px}.corner{top:16px;right:-52px;font-size:11px}}
     @media (prefers-reduced-motion:reduce){.tape-track{animation:none!important}}
 
     /* ===== Option 2 brand section ===== */
@@ -503,7 +505,8 @@
     body{background:#fff}
 
     /* --- Hero: white base, faint grid, gradient headline --- */
-    .hero{position:relative;overflow:hidden;padding:96px 0 88px;background:#fff}
+    .hero{position:relative;overflow:hidden;padding:96px 0;background:#fff}
+    @media (max-width:900px){.hero{padding:72px 0}}
     .hero::before{content:"";position:absolute;inset:0;background-image:var(--grid);background-size:52px 52px;
       mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);pointer-events:none}
     .hero .wrap{position:relative;z-index:1}
@@ -628,6 +631,9 @@
     .svx-phone{position:relative;z-index:2;width:150px;height:300px;margin-top:70px;border-radius:26px;background:#0b1220;padding:7px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotateY(-18deg) rotateX(8deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
     .svx-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
     .svx-phone.back{position:absolute;z-index:1;width:130px;height:260px;margin:0;left:calc(50% + 40px);top:60px;opacity:.85;transform:rotateY(-26deg) rotateX(8deg) translateZ(-80px)}
+    .svx-vis .svx-browser:has(+ .svx-phone.web){width:72%;margin-right:10%}
+    .svx-phone.web{position:absolute;z-index:3;width:112px;height:224px;margin:0;right:7%;top:58px;padding:5px;border-radius:22px;transform:rotateY(-14deg) rotateX(6deg)}
+    .svx-phone.web img{border-radius:17px}
     .svx-phone.ios{border-radius:32px;padding:6px}.svx-phone.ios img{border-radius:27px}
     .svx-panel:hover .svx-phone:not(.back){transform:rotateY(-6deg) rotateX(2deg) translateY(-8px)}
     .svx-care{position:relative;width:78%;display:grid;gap:10px;transform:rotateX(12deg) rotateY(-10deg);transition:transform .6s}
@@ -656,7 +662,7 @@
       .svx-tab.on,.svx-tab:hover{transform:none}
       .svx-stage{min-height:0}
     }
-    @media (max-width:600px){.svx-vis{height:240px}.svx-browser{width:90%}.svx-browser img{height:190px}.svx-phone{width:120px;height:240px;margin-top:60px}.svx-phone.back{width:104px;height:210px;left:calc(50% + 20px)}.svx-care{width:92%}.svx-care .row{font-size:13px;padding:9px 12px}.svx-txt{padding:22px}}
+    @media (max-width:600px){.svx-phone.web{width:84px;height:168px;top:60px;right:4%}.svx-vis{height:240px}.svx-browser{width:90%}.svx-browser img{height:190px}.svx-phone{width:120px;height:240px;margin-top:60px}.svx-phone.back{width:104px;height:210px;left:calc(50% + 20px)}.svx-care{width:92%}.svx-care .row{font-size:13px;padding:9px 12px}.svx-txt{padding:22px}}
     @media (prefers-reduced-motion:reduce){.svx-panel.on{animation:none}.svx-bar{display:none}}
 
     /* ===== Brand section: 3D ===== */
@@ -785,7 +791,7 @@
       background:linear-gradient(180deg,transparent 55%,rgba(255,255,255,.9)),var(--pv) top/cover no-repeat,#eef2ff;border-bottom:1px solid #eef0f7}
     .pk3d .pk-mini:nth-child(1){--pv:url(assets/food-restaurant-desktop.jpg)}
     .pk3d .pk-mini:nth-child(2){--pv:url(assets/salon-desktop.jpg)}
-    .pk3d .pk-mini:nth-child(3){--pv:url(assets/gymflow-dashboard.jpg)}
+    .pk3d .pk-mini:nth-child(3){--pv:url(assets/gymmunim-desktop-dashboard.jpg)}
     .pk3d .pk-mini .pk-ribbon{z-index:3}
     .pk3d .pk-mini .pk-price b{font-size:30px;background:linear-gradient(90deg,#0b1220,#5b21b6);-webkit-background-clip:text;background-clip:text;color:transparent}
     .pk3d .pk-mini.featured .pk-price b{background-image:linear-gradient(90deg,#2563eb,#db2777)}
@@ -800,7 +806,7 @@
     @media (prefers-reduced-motion:reduce){.pkb-l{animation:none;--gap:40px;--lbl:1}#packages .pk3d .pk-mini.featured{animation:none}.pk-3d-bg *{animation:none!important}}
 
     /* ===== Work: live sites (3D floating cards) ===== */
-    .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
     .lv{position:relative;border-radius:22px;background:#fff;border:1px solid #e8eaf6;box-shadow:0 20px 60px rgba(79,70,229,.12);overflow:hidden;display:flex;flex-direction:column}
     .lv-shot{position:relative;display:block;height:280px;perspective:1100px;overflow:hidden;
       background:radial-gradient(300px 160px at 20% 0%,rgba(255,255,255,.35),transparent 60%),linear-gradient(135deg,var(--a1),var(--a2))}
@@ -809,7 +815,7 @@
     .lv-browser .bar,.cf-browser .bar{height:26px;background:#f1f5f9;display:flex;align-items:center;gap:5px;padding:0 10px}
     .lv-browser .bar i,.cf-browser .bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
     .lv-browser .bar span,.cf-browser .bar span{margin-left:8px;font-size:10.5px;color:var(--muted);background:#fff;border-radius:5px;padding:1px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .lv-browser img{display:block;width:100%;height:300px;object-fit:cover;object-position:top}
+    .lv-browser img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
     .lv:hover .lv-browser{transform:rotateX(4deg) rotateY(0) translateY(-10px)}
     .lv-live{position:absolute;top:14px;left:14px;z-index:2;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.95);color:#dc2626;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
     .lv-live i{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:livep 1.6s infinite}
@@ -858,6 +864,9 @@
     .cf-dots{display:flex;gap:8px;background:#f8fafc;border:1px solid #eef0f7;padding:5px;border-radius:999px}
     .cf-dots button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
     .cf-dots button[aria-selected="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+    .cf-play{width:36px;height:36px;border-radius:50%;border:1px solid #e0e7ff;background:#fff;color:#4338ca;font-size:12px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+    .cf-play:hover{background:#eef2ff}
+    .cf-play:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
     .cf-arrow:focus-visible,.cf-dots button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
 
     @media (max-width:900px){
@@ -1169,6 +1178,111 @@
     @media (max-width:600px){header .brand small{display:none}}
     @media (prefers-reduced-motion:reduce){.nav-cta::before,.nav-cta .dot{animation:none}header nav.open a{animation:none}}
 
+    /* GymMunim: about our gym software */
+    #gymmunim{background:linear-gradient(180deg,#f5f8ff 0%,#fff 100%);overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+    .gm-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .gm-brand .gm-logo{width:46px;height:46px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+    .gm-brand strong{display:block;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+    .gm-brand small{font-size:12.5px;color:var(--muted)}
+    #gymmunim h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
+    .gm-tag{font-size:19px;font-weight:700;color:var(--brand);margin-bottom:16px}
+    .gm-lead{font-size:17px;margin-bottom:22px}
+    .gm-hooks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .gm-hooks span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink-2);box-shadow:var(--shadow)}
+    .gm-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+    .gm-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+    .gm-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .gm-plans{max-width:560px;margin-bottom:24px}
+    .gm-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#eef2ff;border:1px solid #e0e7ff;margin-bottom:14px}
+    .gm-bill button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:7px 16px;background:transparent;color:var(--ink-2);cursor:pointer}
+    .gm-bill button em{font-style:normal;font-size:11.5px;font-weight:700;color:#047857;background:#d1fae5;border-radius:999px;padding:2px 7px;margin-left:4px}
+    .gm-bill button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(79,70,229,.15)}
+    .gm-bill button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+    .gm-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .gm-plan{position:relative;background:#fff;border:1px solid #e0e7ff;border-radius:18px;padding:18px 20px;box-shadow:0 10px 28px rgba(79,70,229,.08)}
+    .gm-plan.pop{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2563eb,#7c3aed) border-box;box-shadow:0 16px 36px rgba(79,70,229,.18)}
+    .gm-flag{position:absolute;top:-12px;right:16px;box-shadow:0 6px 14px rgba(79,70,229,.35);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:999px;padding:3px 10px}
+    .gm-plan h3{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+    .gm-amt{margin:0 0 12px}
+    .gm-amt span{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .gm-amt small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
+    .gm-plans .y,.gm-plans[data-billing="y"] .m{display:none}
+    .gm-plans[data-billing="y"] .y{display:inline}
+    .gm-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+    .gm-plan li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink-2)}
+    .gm-plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e0e7ff;color:#4338ca;font-size:11px;font-weight:800}
+    .gm-free{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 14px 30px rgba(16,185,129,.3)}
+    .gm-free i{flex:none;font-style:normal;font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.2)}
+    .gm-free strong{display:block;font-size:17px;font-weight:800;line-height:1.3}
+    .gm-free span{display:block;font-size:14.5px;font-weight:600;opacity:.95;margin-top:2px}
+    .gm-free b{background:#fde047;color:#065f46;border-radius:6px;padding:0 6px;font-weight:800}
+    .gm-free-pill{display:inline-block;margin:-4px 0 12px;font-size:12.5px;font-weight:800;color:#047857;background:#d1fae5;border:1px dashed #34d399;border-radius:999px;padding:3px 10px}
+    .gm-plans-note{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0}
+    .gm-plans-note span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#047857}
+    .gm-plans-note span::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#d1fae5;font-size:11px;font-weight:800}
+    @media (max-width:480px){.gm-plan-grid{grid-template-columns:1fr}}
+    .gm-show{position:relative;padding:40px 0 64px}
+    .gm-glow{position:absolute;inset:6% 4% 14%;background:radial-gradient(closest-side,rgba(37,99,235,.28),rgba(124,58,237,.16) 55%,transparent);filter:blur(30px);z-index:0}
+    .gm-monitor{position:relative;z-index:1;width:92%}
+    .gm-screen{background:#0b1220;border-radius:16px;padding:10px;box-shadow:0 30px 70px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.12);border:1px solid #1e293b}
+    .gm-bar{height:26px;background:#f1f5f9;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:5px;padding:0 10px}
+    .gm-bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+    .gm-bar i:first-child{background:#f87171}.gm-bar i:nth-child(2){background:#fbbf24}.gm-bar i:nth-child(3){background:#34d399}
+    .gm-url{margin-left:8px;font-size:11px;color:var(--muted);background:#fff;border-radius:5px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .gm-shots{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:0 0 8px 8px;background:#f8fafc}
+    .gm-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s}
+    .gm-shots img.on{opacity:1}
+    .gm-stand{width:22%;height:34px;margin:0 auto;background:linear-gradient(180deg,#cbd5e1,#e2e8f0);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);position:relative}
+    .gm-stand::after{content:"";position:absolute;left:-40%;right:-40%;bottom:-8px;height:9px;border-radius:6px;background:#cbd5e1;box-shadow:0 10px 20px rgba(15,23,42,.15)}
+    .gm-mob{position:absolute;z-index:3;right:0;bottom:30px;width:26%;max-width:150px;border-radius:24px;background:#0b1220;padding:6px;box-shadow:0 24px 50px rgba(15,23,42,.35)}
+    .gm-mob img{border-radius:18px;width:100%;height:auto}
+    .gm-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow-lg);animation:gmfloat 5s ease-in-out infinite}
+    .gm-chip i{font-style:normal;font-size:20px}
+    .gm-chip b{display:block;font-size:13px;color:var(--ink);line-height:1.2}
+    .gm-chip small{font-size:11.5px;color:var(--muted)}
+    .gm-chip.c1{left:-24px;top:-38px}
+    .gm-chip.c2{left:8%;bottom:70px;animation-delay:-2.5s}
+    @keyframes gmfloat{50%{transform:translateY(-8px)}}
+    .gm-tabs{position:absolute;left:0;bottom:0;display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+    .gm-tabs button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+    .gm-tabs button.on{background:var(--brand);color:#fff}
+    .gm-tabs button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){.gm-chip{animation:none}.gm-shots img{transition:none}}
+    .gm-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+    .gm-feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .gm-feat i{font-style:normal;font-size:24px;display:block;margin-bottom:10px}
+    .gm-feat h3{font-size:17px;margin-bottom:6px}
+    .gm-feat p{font-size:14.5px}
+    .gm-note{margin-top:28px;text-align:center;font-size:14.5px;color:var(--muted)}
+    @media (max-width:1024px){.gm-feats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:900px){.gm-grid{grid-template-columns:1fr;gap:40px}}
+    @media (max-width:600px){.gm-feats{grid-template-columns:1fr}.gm-chip{display:none}.gm-mob{width:30%;bottom:40px}.gm-tabs button{padding:6px 10px;font-size:12px}}
+    .pk-band{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:linear-gradient(135deg,#eff4ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:20px;padding:32px 36px}
+    .pk-band h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px}
+    .pk-band p{font-size:16px;max-width:560px}
+    .pk-band-actions{display:flex;gap:12px;flex-wrap:wrap}
+    /* Our Work: compact sizes */
+    #work .head{margin-bottom:32px}
+    .lv-grid{gap:24px}
+    .lv-shot{height:190px}
+    .lv-browser{top:22px}
+    .lv-body{padding:20px 24px 22px}
+    .lv-body h3{font-size:20px;margin:8px 0 6px}
+    .lv-body p{font-size:14.5px;margin-bottom:16px}
+    .cf-browser img,.cf-browser .sw-imgs{height:250px}
+    .cf-device{padding:24px 24px 0}
+    .cf-device[data-swap]{padding-top:48px}
+    .cf-phone{width:112px;height:224px;bottom:-30px}
+    .cf-info{padding:20px 26px 22px}
+    .cf-info h3{font-size:21px;margin:8px 0 6px}
+    .cf-info p{margin-bottom:14px}
+    @media (max-width:600px){
+      .lv-shot{height:150px}
+      .cf-browser img,.cf-browser .sw-imgs{height:170px}
+      .cf-phone{width:80px;height:160px;bottom:-24px}
+      .cf-info{padding:18px}
+    }
   </style>
 </head>
 <body>
@@ -1182,6 +1296,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Main navigation">
       <span class="nav-ind" aria-hidden="true"></span>
+      <a href="#gymmunim" data-spy="gymmunim"><i aria-hidden="true">🏋️</i>GymMunim</a>
       <a href="#services" data-spy="services"><i aria-hidden="true">🧩</i>Services</a>
       <a href="#work" data-spy="work"><i aria-hidden="true">🖥️</i>Our Work</a>
       <a href="packages/" data-spy="packages"><i aria-hidden="true">📦</i>Packages</a>
@@ -1210,7 +1325,7 @@
       <div>
         <div class="pill"><b>New</b>Ready-made SaaS for gyms &amp; studios</div>
         <h1>Websites &amp; booking apps <span>for any food business, salons, gyms and studios.</span></h1>
-        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymFlow, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>, ready in just 48 hours.</p>
+        <p class="lead">Get found on Google and let customers book, order and pay from their phone. We build fast websites, Android booking apps and ready-made software like GymMunim, for businesses that run on bookings and repeat customers. Websites from <span data-min-price>₹7,999</span>, ready in just 48 hours.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Share your requirement <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#work">See live samples</a>
@@ -1229,7 +1344,7 @@
               <img class="on" src="assets/photography-desktop.jpg" alt="Photography studio sample website, home page" decoding="async">
               <img data-src="assets/salon-desktop.jpg" alt="Salon and spa sample website, home page" decoding="async">
               <img data-src="assets/restaurant-desktop.jpg" alt="Restaurant sample website, home page" decoding="async">
-              <img data-src="assets/gymflow-dashboard.jpg" alt="GymFlow gym software, owner dashboard" decoding="async">
+              <img data-src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software, owner dashboard" decoding="async">
             </div>
           </div>
           <div class="mock m2">
@@ -1238,14 +1353,14 @@
               <img class="on" src="assets/photography-gallery.jpg" alt="Photography sample website, portfolio gallery" decoding="async">
               <img data-src="assets/salon-services.jpg" alt="Salon sample website, services and prices" decoding="async">
               <img data-src="assets/restaurant-dishes.jpg" alt="Restaurant sample website, menu dishes" decoding="async">
-              <img data-src="assets/gym-attendance.jpg" alt="GymFlow gym software, attendance screen" decoding="async">
+              <img data-src="assets/gymmunim-desktop-members.jpg" alt="GymMunim gym software, members list" decoding="async">
             </div>
           </div>
           <div class="phone"><div class="phone-screen rot">
             <img class="on" src="assets/photography-mobile.jpg" alt="Photography sample website on a phone" decoding="async">
             <img data-src="assets/salon-mobile.jpg" alt="Salon sample website on a phone" decoding="async">
             <img data-src="assets/restaurant-mobile.jpg" alt="Restaurant sample website on a phone" decoding="async">
-            <img data-src="assets/gym-mobile.jpg" alt="GymFlow gym software on a phone" decoding="async">
+            <img data-src="assets/gymmunim-dashboard.jpg" alt="GymMunim gym software on a phone" decoding="async">
           </div></div>
         </div>
       </div>
@@ -1255,18 +1370,98 @@
   <!-- STATS -->
   <div class="strip">
     <div class="wrap">
-      <div class="stat"><strong>8+ apps · 2 sites</strong><span>Live on Google Play &amp; the web</span></div>
+      <div class="stat"><strong>9 apps · 4 sites</strong><span>Live on Google Play &amp; the web</span></div>
       <div class="stat"><strong>Web + Android</strong><span>One team · iOS on request</span></div>
-      <div class="stat"><strong>GymFlow SaaS</strong><span>Ready-made gym software</span></div>
+      <div class="stat"><strong>GymMunim SaaS</strong><span>Gym software from ₹799/month · free setup</span></div>
       <div class="stat"><strong>24 hours</strong><span>Reply to every enquiry</span></div>
     </div>
   </div>
 
   <!-- RIBBON -->
   <div class="tape" aria-hidden="true">
-    <div class="tape-band a"><div class="tape-track"><span>Business Websites</span><span>Android Apps</span><span>Booking Apps</span><span>SaaS Solutions</span><span>UI / UX Design</span><span>Gym Software</span><span>Photography Websites</span><span>E-commerce</span></div><div class="tape-track" aria-hidden="true"><span>Business Websites</span><span>Android Apps</span><span>Booking Apps</span><span>SaaS Solutions</span><span>UI / UX Design</span><span>Gym Software</span><span>Photography Websites</span><span>E-commerce</span></div></div>
-    <div class="tape-band b"><div class="tape-track"><span>Salons &amp; Spas</span><span>Gyms</span><span>Studios</span><span>Restaurants</span><span>Cafés</span><span>Photographers</span><span>Fitness Coaches</span><span>Beauty Studios</span></div><div class="tape-track" aria-hidden="true"><span>Salons &amp; Spas</span><span>Gyms</span><span>Studios</span><span>Restaurants</span><span>Cafés</span><span>Photographers</span><span>Fitness Coaches</span><span>Beauty Studios</span></div></div>
+    <div class="tape-band a"><div class="tape-track"><span><i>💻</i>Business Websites</span><span><i>📱</i>Android Apps</span><span><i>📅</i>Booking Apps</span><span><i>☁️</i>SaaS Solutions</span><span><i>🎨</i>UI / UX Design</span><span><i>🏋️</i>Gym Software</span><span><i>📸</i>Photography Websites</span><span><i>🛒</i>E-commerce</span></div><div class="tape-track"><span><i>💻</i>Business Websites</span><span><i>📱</i>Android Apps</span><span><i>📅</i>Booking Apps</span><span><i>☁️</i>SaaS Solutions</span><span><i>🎨</i>UI / UX Design</span><span><i>🏋️</i>Gym Software</span><span><i>📸</i>Photography Websites</span><span><i>🛒</i>E-commerce</span></div></div>
+    <div class="tape-band b"><div class="tape-track"><span><i>💇</i>Salons &amp; Spas</span><span><i>💪</i>Gyms</span><span><i>🎬</i>Studios</span><span><i>🍽️</i>Restaurants</span><span><i>☕</i>Cafés</span><span><i>📷</i>Photographers</span><span><i>🧘</i>Fitness Coaches</span><span><i>💅</i>Beauty Studios</span></div><div class="tape-track"><span><i>💇</i>Salons &amp; Spas</span><span><i>💪</i>Gyms</span><span><i>🎬</i>Studios</span><span><i>🍽️</i>Restaurants</span><span><i>☕</i>Cafés</span><span><i>📷</i>Photographers</span><span><i>🧘</i>Fitness Coaches</span><span><i>💅</i>Beauty Studios</span></div></div>
   </div>
+
+  <!-- ABOUT GYMMUNIM: our own gym management software -->
+  <section id="gymmunim" aria-labelledby="gm-title">
+    <div class="wrap">
+      <div class="gm-grid">
+        <div class="reveal">
+          <span class="kicker">Our gym software</span>
+          <div class="gm-brand">
+            <span class="gm-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>
+            <div><strong>GymMunim</strong><small>Gym Management Software · Powered by GTECHVYAPAR</small></div>
+          </div>
+          <h2 id="gm-title">Run your whole gym from one screen</h2>
+          <p class="gm-tag">“Munim ji ko sab pata hai.”</p>
+          <p class="gm-lead">Like a trusted munim keeping the accounts, GymMunim knows who joined, who paid, whose plan ends this week and how much your gym earned this month. Members, payments, check-ins and reminders in one place, made for gyms in India.</p>
+          <div class="gm-hooks" aria-label="Questions GymMunim answers">
+            <span>Aapka gym kitna kama raha hai?</span><span>Kaun fees bhool gaya?</span><span>Gym mein paisa chhupa hai.</span>
+          </div>
+          <div class="gm-plans" data-billing="m">
+            <div class="gm-free"><i aria-hidden="true">🎁</i><div><strong>Start <b>FREE</b>: your first month costs nothing</strong><span><b>FREE</b> setup, done for you by the GtechVyapar team</span></div></div>
+            <div class="gm-bill" role="group" aria-label="Choose billing">
+              <button type="button" data-b="m" aria-pressed="true">Monthly</button><button type="button" data-b="y" aria-pressed="false">Yearly <em>save 2 months</em></button>
+            </div>
+            <div class="gm-plan-grid">
+            <div class="gm-plan">
+              <h3>Basic</h3>
+              <p class="gm-amt"><span class="m">₹799<small>/month</small></span><span class="y">₹7,990<small>/year</small></span></p>
+              <span class="gm-free-pill">1st month FREE</span>
+              <ul><li>Up to 150 gym members</li><li>1 branch</li><li>3 staff logins</li></ul>
+            </div>
+            <div class="gm-plan pop"><span class="gm-flag">★ Recommended</span>
+              <h3>Pro</h3>
+              <p class="gm-amt"><span class="m">₹999<small>/month</small></span><span class="y">₹9,990<small>/year</small></span></p>
+              <span class="gm-free-pill">1st month FREE</span>
+              <ul><li>Up to 300 gym members</li><li>3 branches</li><li>10 staff logins</li></ul>
+            </div>
+            </div>
+          </div>
+          <div class="gm-actions">
+            <a class="btn btn-primary" href="#contact" data-project="Gym management SaaS">Book a free GymMunim demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="https://gymmunim.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Visit gymmunim.gtechvyapar.in ↗</a>
+            <a class="btn btn-wa" href="#contact" data-wa="Hi GtechVyapar! I run a gym and would like to know more about GymMunim." data-wa-only hidden>Ask on WhatsApp</a>
+          </div>
+        </div>
+        <div class="gm-show reveal">
+          <div class="gm-glow" aria-hidden="true"></div>
+          <div class="gm-monitor">
+            <div class="gm-screen">
+              <div class="gm-bar" aria-hidden="true"><i></i><i></i><i></i><span class="gm-url">gymmunim.gtechvyapar.in/dashboard</span></div>
+              <div class="gm-shots">
+                <img class="on" src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim dashboard on a computer: gym business health score and GymMunim recommends" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/gymmunim-desktop-members.jpg" alt="GymMunim members list with plan, status, expiry date, dues and last visit" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/gymmunim-desktop-payments.jpg" alt="GymMunim payments screen with collections, receipts and pending dues" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="gm-stand" aria-hidden="true"></div>
+          </div>
+          <div class="gm-mob"><img src="assets/gymmunim-dashboard.jpg" alt="GymMunim on a phone" width="540" height="1080" loading="lazy" decoding="async"></div>
+          <div class="gm-chip c1" aria-hidden="true"><i>🔔</i><span><b>Renewal reminders</b><small>Emails go out by themselves</small></span></div>
+          <div class="gm-chip c2" aria-hidden="true"><i>📲</i><span><b>QR check-in</b><small>Scan at the front desk</small></span></div>
+          <div class="gm-tabs" role="group" aria-label="Show GymMunim screen">
+            <button type="button" class="on" aria-pressed="true">Dashboard</button><button type="button" aria-pressed="false">Members</button><button type="button" aria-pressed="false">Payments</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gm-feats reveal">
+        <div class="gm-feat"><i aria-hidden="true">👥</i><h3>Members</h3><p>Add members with photo, phone and emergency contact. Each gets a member number, and duplicate phone numbers are flagged.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📅</i><h3>Plans &amp; renewals</h3><p>Sell, renew, freeze or extend memberships. Expiring, grace and expired plans are tracked for you.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">💳</i><h3>Payments &amp; receipts</h3><p>Record cash, UPI or card at the desk and give a numbered receipt. Pending dues are never forgotten.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📲</i><h3>QR check-in</h3><p>Members scan their QR card at the desk. Staff see straight away if a plan has expired, is on hold or has dues.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🔔</i><h3>Renewal reminders</h3><p>Reminder emails go out by themselves. WhatsApp messages are ready for staff to send with one tap.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">📊</i><h3>Business health</h3><p>A score out of 100, “GymMunim recommends” next steps, and revenue, retention and attendance compared with last period.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🧾</i><h3>Reports &amp; export</h3><p>Collections, dues, expiring plans, new members and attendance, by day or by branch. Export to CSV.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🔁</i><h3>Easy switch</h3><p>Moving from a register or another app? Import members from Excel or CSV, and undo the import within 7 days.</p></div>
+        <div class="gm-feat"><i aria-hidden="true">🏢</i><h3>Staff &amp; branches</h3><p>Separate logins for owner, manager and front desk, and one account for all your branches. Install it on any phone, no app store needed.</p></div>
+      </div>
+      <p class="gm-note">Your members' data belongs to your gym: our team only sees totals, never names, phone numbers or payments.</p>
+    </div>
+  </section>
+
 
   <!-- SERVICES: interactive showcase (pick a service, preview flips in on a 3D stage) -->
   <section id="services">
@@ -1289,7 +1484,7 @@
 
         <div class="svx-stage">
           <article class="svx-panel on" role="tabpanel" id="svx-p1" aria-labelledby="svx-t1" style="--g1:#2563eb;--g2:#7c3aed">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>masala-mint.restaurant</span></div><img src="assets/food-business-desktop.jpg" alt="Food business sample website" loading="lazy" decoding="async"></div><span class="svx-badge">Ready in 48 hours</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>masala-mint.restaurant</span></div><img src="assets/restaurant-desktop.jpg" alt="Masala &amp; Mint sample restaurant website home page" loading="lazy" decoding="async"></div><div class="svx-phone web"><img src="assets/food-restaurant-mobile.jpg" alt="The same restaurant website on a phone" loading="lazy" decoding="async"></div><span class="svx-badge">Ready in 48 hours</span></div>
             <div class="svx-txt">
               <h3>Business Websites</h3>
               <p>Fast, modern, mobile-friendly websites that turn visitors into enquiries — for restaurants, cafés, bakeries, salons, gyms and studios. From <span data-min-price>₹7,999</span>.</p>
@@ -1301,7 +1496,7 @@
             <div class="svx-vis"><div class="svx-phone"><img src="assets/restaurant-mobile.jpg" alt="Restaurant app on an Android phone" loading="lazy" decoding="async"></div><div class="svx-phone back"><img src="assets/gym-mobile.jpg" alt="" loading="lazy" decoding="async"></div><span class="svx-badge">8+ apps live on Play</span></div>
             <div class="svx-txt">
               <h3>Android Apps</h3>
-              <p>Native Android apps published on Google Play — we've shipped 8+ of our own.</p>
+              <p>Native Android apps published on Google Play — we've shipped 9 of our own.</p>
               <ul><li>Customer &amp; business apps</li><li>Play Store publishing</li><li>Updates &amp; maintenance</li></ul>
               <a class="svx-link" href="#contact" data-project="Android app">Plan my Android app <span aria-hidden="true">→</span></a>
             </div>
@@ -1316,12 +1511,12 @@
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p4" aria-labelledby="svx-t4" style="--g1:#f59e0b;--g2:#ec4899">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymflow.app/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymFlow gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymFlow · ready-made</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · from ₹799/month</span></div>
             <div class="svx-txt">
               <h3>SaaS Solutions</h3>
               <p>Ready-to-use and custom cloud software — members, billing, bookings and dashboards.</p>
               <ul><li>Gym &amp; studio management</li><li>Admin dashboards</li><li>Custom SaaS on request</li></ul>
-              <a class="svx-link" href="#contact" data-project="Gym management SaaS">See GymFlow <span aria-hidden="true">→</span></a>
+              <a class="svx-link" href="#gymmunim">See GymMunim <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p5" aria-labelledby="svx-t5" style="--g1:#db2777;--g2:#7c3aed">
@@ -1383,7 +1578,6 @@
             <div class="tagrow"><span class="tag">Website + Android app</span><span class="tag alt">Games</span></div>
             <h3>BrainBuzz: Daily Brain Games</h3>
             <p>17 free brain games and a new daily word challenge, playable in the browser with no sign-up — plus a companion app on Google Play.</p>
-            <ul class="lv-stats"><li><b>17</b><span>browser games</span></li><li><b>Daily</b><span>challenge &amp; streaks</span></li><li><b>Light/dark</b><span>mode</span></li></ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://brainbuzzgame.com/" target="_blank" rel="noopener noreferrer">Visit brainbuzzgame.com ↗</a>
               <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.app.dailybrainchallenge" target="_blank" rel="noopener noreferrer">▶ Google Play ↗</a>
@@ -1399,16 +1593,30 @@
             <div class="tagrow"><span class="tag">Website + Android app</span><span class="tag alt">Business tools</span></div>
             <h3>Apna QR: QR Generator &amp; Scanner</h3>
             <p>A free QR toolkit for Indian businesses: create, scan, print and share QR codes — including a Business QR Kit for UPI, WhatsApp, reviews and Wi-Fi.</p>
-            <ul class="lv-stats"><li><b>12</b><span>QR types</span></li><li><b>UPI</b><span>+ WhatsApp QR</span></li><li><b>100%</b><span>in-browser</span></li></ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://apnaqr.in/" target="_blank" rel="noopener noreferrer">Visit apnaqr.in ↗</a>
               <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" target="_blank" rel="noopener noreferrer">▶ Google Play ↗</a>
             </div>
           </div>
         </article>
+        <article class="lv reveal" style="--a1:#7b3bf5;--a2:#db2777">
+          <a class="lv-shot" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer" aria-label="Open radioorbit.gtechvyapar.in">
+            <div class="lv-browser"><div class="bar"><i></i><i></i><i></i><span>radioorbit.gtechvyapar.in</span></div><img src="assets/radioorbit-desktop.jpg" alt="Radio Orbit website home page: live FM and online radio stations from around the world" loading="lazy" decoding="async"></div>
+            <span class="lv-live"><i></i>LIVE</span>
+          </a>
+          <div class="lv-body">
+            <div class="tagrow"><span class="tag">Website + Android app</span><span class="tag alt">Music &amp; radio</span></div>
+            <h3>Radio Orbit: FM Radio Online</h3>
+            <p>50,000+ live FM and online radio stations from 200+ countries, free in the browser with no sign-up — plus an app for Android, Android TV and Android Auto.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Visit Radio Orbit ↗</a>
+              <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.radioorbit.app" target="_blank" rel="noopener noreferrer">▶ Google Play ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="head center reveal" style="margin-top:96px">
+      <div class="head center reveal" style="margin-top:56px">
         <span class="kicker">Sample designs</span>
         <h2>Business website samples you can try</h2>
         <p>Working concept projects that show what your website can do. Want one for your business? We'll customise it with your name, content, colours and features.</p>
@@ -1429,7 +1637,6 @@
               <div class="tagrow"><span class="tag">Website</span><span class="tag alt">Food Business</span></div>
               <h3>Food Business Website</h3>
               <p>For restaurants, cafés and fast food outlets — built at four levels, from a premium online presence to a multi-branch platform with online orders, payments and an admin dashboard. Open it, pick your business type and a level to try.</p>
-              <ul class="cf-feat"><li>Menu &amp; dish showcase</li><li>Table reservations</li><li>Online ordering &amp; delivery</li><li>Payments integration</li><li>Admin dashboard</li><li>Multi-branch support</li></ul>
               <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/restaurentsWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a><a class="btn btn-outline" href="#contact" data-project="Food business website">I want this →</a></div>
             </div>
           </article>
@@ -1442,21 +1649,19 @@
               <div class="tagrow"><span class="tag">Website</span><span class="tag alt">Salon &amp; Spa</span></div>
               <h3>Salon &amp; Spa Website</h3>
               <p>A premium website for salons, spas and beauty studios. Show off your services and team, and turn visitors into bookings.</p>
-              <ul class="cf-feat"><li>Service categories</li><li>Gallery &amp; lightbox</li><li>Team / expert profiles</li><li>Offers &amp; packages</li><li>Reviews &amp; testimonials</li><li>Booking / enquiry form</li></ul>
               <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/salonWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a><a class="btn btn-outline" href="#contact" data-project="Salon website">I want this →</a></div>
             </div>
           </article>
-          <article class="cf-slide" data-i="2" style="--a1:#2563eb;--a2:#14b8a6" aria-roledescription="slide" aria-label="3 of 4: GymFlow — Gym Management SaaS">
+          <article class="cf-slide" data-i="2" style="--a1:#2563eb;--a2:#14b8a6" aria-roledescription="slide" aria-label="3 of 4: GymMunim — Gym Management SaaS">
             <div class="cf-device">
-              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymflow.app/dashboard</span></div><img src="assets/gymflow-dashboard.jpg" alt="GymFlow dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
-              <div class="cf-phone"><img src="assets/gym-mobile.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="cf-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim dashboard showing members, memberships, collections, revenue and attendance" loading="lazy" decoding="async"></div>
+              <div class="cf-phone"><img src="assets/gymmunim-dashboard.jpg" alt="" loading="lazy" decoding="async"></div>
             </div>
             <div class="cf-info">
               <div class="tagrow"><span class="tag">SaaS</span><span class="tag alt">Gym &amp; Fitness</span></div>
-              <h3>GymFlow — Gym Management SaaS</h3>
-              <p>A complete web platform to run your gym — manage members, plans and payments from one simple dashboard.</p>
-              <ul class="cf-feat"><li>Member management</li><li>Plans &amp; renewals</li><li>Payments &amp; collections</li><li>Attendance tracking</li><li>Automatic expiry reminders</li><li>Revenue reports</li></ul>
-              <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer">Try live demo ↗</a><a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">I want this →</a></div><p class="demo-note">No sign-up needed: on the demo sign-in screen, choose a sample account (gym owner, front desk staff or admin).</p>
+              <h3>GymMunim — Gym Management SaaS</h3>
+              <p>A complete web platform to run your gym — manage members, plans and payments from one simple dashboard. Plans from ₹799 per month, first month free, and free setup by our team.</p>
+              <div class="actions"><a class="btn btn-primary" href="https://gymmunim.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Open GymMunim ↗</a><a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">I want this →</a></div>
             </div>
           </article>
           <article class="cf-slide" data-i="3" style="--a1:#78716c;--a2:#ca8a04" aria-roledescription="slide" aria-label="4 of 4: Photography Studio Website">
@@ -1468,7 +1673,6 @@
               <div class="tagrow"><span class="tag">Website</span><span class="tag alt">Photography</span></div>
               <h3>Photography Studio Website</h3>
               <p>An elegant portfolio website for wedding &amp; portrait photographers — show your best work and get booking enquiries directly.</p>
-              <ul class="cf-feat"><li>Stunning photo galleries</li><li>Services &amp; packages</li><li>Booking / enquiry form</li><li>Mobile-friendly design</li></ul>
               <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/photographyWebsiteSample/" target="_blank" rel="noopener noreferrer">View live sample ↗</a><a class="btn btn-outline" href="#contact" data-project="Photography website">I want this →</a></div>
             </div>
           </article>
@@ -1478,204 +1682,28 @@
           <div class="cf-dots" role="tablist" aria-label="Choose a sample">
             <button role="tab" aria-label="Food Business" data-go="0"><span>Food</span></button>
             <button role="tab" aria-label="Salon &amp; Spa" data-go="1"><span>Salon</span></button>
-            <button role="tab" aria-label="GymFlow" data-go="2"><span>Gym</span></button>
+            <button role="tab" aria-label="GymMunim" data-go="2"><span>Gym</span></button>
             <button role="tab" aria-label="Photography" data-go="3"><span>Photography</span></button>
           </div>
           <button class="cf-arrow" data-dir="1" aria-label="Next sample">→</button>
+          <button class="cf-play" type="button" aria-label="Pause slideshow">❚❚</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BRAND / GET FOUND (option 2: before vs after) -->
-  <section class="bx" id="brand">
-    <div class="bx-3d" aria-hidden="true">
-      <div class="globe"><div class="gspin"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div></div>
-      <div class="s3d orb bo1"></div><div class="s3d orb bo2"></div><div class="s3d orb bo3"></div>
-    </div>
+  <!-- PACKAGES: short link to the full packages page -->
+  <section id="packages" class="pk-short">
     <div class="wrap">
-      <div class="bx-head reveal">
-        <span class="bx-badge">✨ Your name. Your brand. Online.</span>
-        <h2>Own your name on the internet</h2>
-        <div class="addr" aria-label="Example: www.yourbrand.com">
-          <span class="lock">🔒</span><span class="pre">www.</span><span class="nm" id="addrName">yourbrand</span><span class="caret2"></span><span class="tld" id="addrTld">.com</span>
+      <div class="pk-band reveal">
+        <div>
+          <span class="kicker">Website packages</span>
+          <h2>Websites from <span data-min-price>₹7,999</span>, ready in 48 hours</h2>
+          <p>Clear one-time prices, agreed in writing. Free maintenance after launch, then an optional care plan.</p>
         </div>
-        <p>When customers search for you, they should find <b>your website</b>, not someone else's.</p>
-      </div>
-
-      <div class="vs vs3d reveal">
-        <div class="side before">
-          <div class="side-top"><span class="pill-x">Without a website</span></div>
-          <div class="mini-search"><span>🔍</span>your business name</div>
-          <div class="mini-res dim"><i></i><div><b>Some directory listing…</b><small>Wrong phone number · old photos</small></div></div>
-          <div class="mini-res dim"><i></i><div><b>Competitor near you</b><small>They get the call instead 😕</small></div></div>
-          <ul>
-            <li>❌ Customers can't find you on Google</li>
-            <li>❌ Only a social media page</li>
-            <li>❌ Looks less trustworthy</li>
-            <li>❌ Enquiries go to competitors</li>
-          </ul>
-        </div>
-
-        <div class="vs-mid" aria-hidden="true"><div class="coin"><span>VS</span><span>VS</span></div></div>
-
-        <div class="side after">
-          <div class="side-top"><span class="pill-ok">With GtechVyapar ✨</span><span class="star">#1</span></div>
-          <div class="mini-search on"><span>🔍</span>your business name</div>
-          <div class="mini-res hero-res"><i>★</i><div><b>Your Brand: Official Website</b><small>www.yourbrand.com · Book · Call · WhatsApp</small></div></div>
-          <div class="mini-res"><i>📍</i><div><b>Your Brand on Maps</b><small>Open now · Get directions</small></div></div>
-          <ul>
-            <li>✅ Found directly on Google</li>
-            <li>✅ Your own .com / .in domain</li>
-            <li>✅ Professional brand image</li>
-            <li>✅ Calls &amp; bookings straight to you</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bx-cta reveal">
-        <a class="btn btn-glow" href="#contact" data-project="Website">Build my brand website →</a>
-        <span>Free consultation · We handle domain, design &amp; Google setup</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PACKAGES TEASER -->
-  <section id="packages">
-    <div class="pk-3d-bg" aria-hidden="true"><div class="s3d orb po1"></div><div class="s3d orb po2"></div></div>
-    <div class="wrap">
-      <div class="pk-top">
-      <div class="head reveal">
-        <span class="kicker">Our packages</span>
-        <h2>Website packages for every stage of business</h2>
-        <p><strong style="color:var(--ink)">Clear one-time prices, from <span data-min-price>₹7,999</span>.</strong> Start with a polished website or go all the way to bookings, customers and reports in one dashboard. Every package includes free maintenance after launch, then an optional care plan from <span data-min-fee>₹799/month</span>.</p>
-      </div>
-      <div class="pk-build reveal" aria-hidden="true">
-        <div class="pkb-scene">
-          <div class="pkb-l l1"><span class="lg"></span><i></i><i></i><i></i><em>Book now</em><b class="tag">Your logo</b></div>
-          <div class="pkb-l l2"><div class="ph"></div><div class="tx"><span></span><span></span><em>Order online</em></div><b class="tag">Your photos</b></div>
-          <div class="pkb-l l3"><div class="mn"></div><div class="mn"></div><div class="mn"></div><b class="tag">Your menu &amp; prices</b></div>
-          <div class="pkb-l l4"><div class="fm"><span></span><span></span><em>Send enquiry</em></div><b class="tag">Booking form</b></div>
-          <div class="pkb-l l5"><span class="wa">WhatsApp</span><span class="mp">📍 Maps</span><b class="tag">Get found</b></div>
-        </div>
-        <p class="pkb-cap"><b>Your website,</b> assembled in 48 hours</p>
-      </div>
-      </div>
-      <div class="pk-grid pk3d" data-pkg-teaser="packages/"><!--pkg:teaser-->
-      <article class="pk-mini reveal">
-        <span class="pk-ribbon alt">Affordable entry</span>
-        <small>Package A</small>
-        <h3>Basic Website</h3>
-        <p>Affordable entry package for individuals and small businesses</p>
-        
-        <p class="pk-price"><b>₹7,999</b>one-time</p>
-        
-        <ul><li>Ready in 48 hours</li><li>Up to 5 sections/pages</li><li>Gallery &amp; contact form</li><li>WhatsApp &amp; social links</li><li>Basic SEO</li></ul>
-        <p class="pk-note">1 month free maintenance. After that, a ₹799/month care plan is <b>optional</b>, only if you want it.</p>
-        <p class="pk-excl">Domain not included · Hosting not included</p>
-        <a href="packages/#pkg-starter" aria-label="View details of Basic Website">View details →</a>
-      </article>
-      <article class="pk-mini reveal featured">
-        <span class="pk-ribbon">Most popular</span>
-        <small>Package B</small>
-        <h3>Professional Website</h3>
-        <p>For growing businesses and professionals</p>
-        
-        <p class="pk-price"><b>₹19,999</b>one-time</p>
-        
-        <ul><li>Up to 10 pages</li><li>Premium custom design</li><li>Booking/enquiry form</li><li>Instagram integration &amp; SEO</li></ul>
-        <p class="pk-note">3 months free maintenance. After that, a ₹1,999/month care plan is <b>optional</b>, only if you want it.</p>
-        <p class="pk-excl">Domain not included · Hosting not included</p>
-        <a href="packages/#pkg-professional" aria-label="View details of Professional Website">View details →</a>
-      </article>
-      <article class="pk-mini reveal">
-        
-        <small>Package C</small>
-        <h3>Business Pro</h3>
-        <p>For businesses needing complete digital management</p>
-        
-        <p class="pk-price"><b>₹49,999+</b>one-time</p>
-        <p class="pk-note">Final price depends on the features you need</p>
-        <ul><li>Admin dashboard</li><li>Customer &amp; booking management</li><li>User authentication</li><li>Reports &amp; analytics</li></ul>
-        <p class="pk-note">3 months free maintenance. After that, a ₹4,999/month care plan is <b>optional</b>, only if you want it.</p>
-        <p class="pk-excl">Domain not included · Hosting not included</p>
-        <a href="packages/#pkg-business" aria-label="View details of Business Pro">View details →</a>
-      </article>
-<!--/pkg:teaser--></div>
-      <div class="pk-cta reveal"><a class="btn btn-primary" href="packages/#compare">Compare all packages →</a></div>
-    </div>
-  </section>
-
-  <!-- INDUSTRIES -->
-  <section id="industries">
-    <div class="wrap">
-      <div class="head center reveal">
-        <span class="kicker">Who we work with</span>
-        <h2>Built for businesses that run on bookings</h2>
-        <p>Our samples and software are made for salons, gyms, studios and restaurants: businesses with repeat customers who book, order and pay.</p>
-      </div>
-      <div class="chips focus reveal">
-        <div class="chip"><i>💇</i>Salons &amp; Spas</div>
-        <div class="chip"><i>🏋️</i>Gyms &amp; Fitness</div>
-        <div class="chip"><i>📸</i>Photo &amp; Creative Studios</div>
-        <div class="chip"><i>🍽️</i>Restaurants &amp; Cafés</div>
-      </div>
-      <p class="chips-label reveal">We also build for</p>
-      <div class="chips reveal">
-        <div class="chip"><i>🩺</i>Clinics &amp; Doctors</div>
-        <div class="chip"><i>🎓</i>Schools &amp; Coaching</div>
-        <div class="chip"><i>🏠</i>Real Estate</div>
-        <div class="chip"><i>🛍️</i>Retail &amp; E-commerce</div>
-        <div class="chip"><i>🏨</i>Hotels &amp; Travel</div>
-        <div class="chip"><i>🛕</i>Religious &amp; NGOs</div>
-        <div class="chip"><i>🚀</i>Startups</div>
-        <div class="chip"><i>🏭</i>Local Businesses</div>
-      </div>
-      <p class="note reveal">Don't see your industry? <a href="#contact">Tell us what you need →</a></p>
-    </div>
-  </section>
-
-  <!-- MOBILE APP AD -->
-  <section class="ma" id="apps" aria-labelledby="ma-title">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="ma-badge">📱 Mobile apps for your business</span>
-        <h2 id="ma-title">Put your business in <span>every customer's pocket.</span></h2>
-        <p class="ma-lead">We design and build Android apps that customers love to use, and publish them under your name on Google Play. Need iPhone too? We build for the App Store on request.</p>
-        <ul class="ma-feats">
-          <li>Android apps (iOS on request)</li>
-          <li>Google Play publishing</li>
-          <li>Bookings, orders &amp; online payments</li>
-          <li>Push notifications &amp; offers</li>
-          <li>Admin panel to manage everything</li>
-          <li>Updates &amp; support after launch</li>
-        </ul>
-        <p class="ma-try">Tap a business to preview its app:</p>
-        <div class="ma-types" role="group" aria-label="Preview an app for your type of business"><button data-t="0" aria-pressed="true" class="on">🍛 Food &amp; delivery</button><button data-t="1" aria-pressed="false">☕ Café &amp; bakery</button><button data-t="2" aria-pressed="false">💇 Salon &amp; spa</button><button data-t="3" aria-pressed="false">🏋️ Gym &amp; members</button><button data-t="4" aria-pressed="false">🩺 Clinic</button></div>
-        <p class="ma-more">Also: e-commerce · school &amp; coaching · loyalty &amp; rewards apps</p>
-        <div class="ma-actions">
-          <a class="btn btn-teal" href="#contact" data-project="Android + iOS app">Build my app →</a>
-          <a class="btn btn-ghost-dark" href="#products">See apps we've published</a>
-        </div>
-        <div class="ma-stores" aria-label="Platforms">
-          <div class="ma-store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.9-2.8-11-6.3 8.1 9.1Zm0 2.6-8.1 9.1 11-6.3-2.9-2.8Zm4.4-3.9-3.2 2.6 3.2 2.6 1.4-.8c.9-.5.9-1.6 0-2.1l-1.4-2.3Z"/></svg><span><small>Publish on</small><b>Google Play</b></span></div>
-          <div class="ma-store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8C6.8 7.3 5.3 8.2 4.5 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.7-3.9ZM14.1 5.5c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>On request</small><b>App Store</b></span></div>
-        </div>
-      </div>
-
-      <div class="ma-visual reveal" aria-hidden="true">
-        <div class="ma-rig">
-          <div class="ma-rating"><b>8+</b>apps live on<br>Google Play</div>
-  <div class="ma-phone p2"><div class="ma-scr">
-          <div class="ma-top"><small>Business dashboard</small><b>Today's overview</b><div class="ma-search">Orders · Bookings · Customers</div></div>
-          <div class="ma-chart"><span style="height:40%"></span><span style="height:65%"></span><span style="height:50%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:95%"></span><span style="height:75%"></span></div>
-          <div class="ma-row"><i>🧾</i><div><b>New order #1042</b><small>2 items · just now</small></div><em>Paid</em></div>
-          <div class="ma-row"><i>📅</i><div><b>Booking confirmed</b><small>Sat, 11:00 AM</small></div><em>New</em></div>
-          <div class="ma-row"><i>⭐</i><div><b>New 5-star review</b><small>"Super easy to use!"</small></div></div>
-          <div class="ma-nav"><span>⌂</span><span>▦</span><span>☰</span><span>⚙</span></div>
-        </div></div>
-          <div class="ma-phone p1"><div class="ma-scr" id="maScr"><div class="ma-top" style="background:linear-gradient(135deg,#c2410c,#dc2626)"><small>Masala &amp; Mint</small><b>Hungry, Priya? 🍛</b><div class="ma-search">🔍 Search dishes, combos…</div></div><div class="ma-tiles"><div><i>🍛</i>Menu</div><div><i>🛵</i>Order</div><div><i>🪑</i>Table</div><div><i>🎁</i>Offers</div></div><div class="ma-card"><small>Order status</small><b>Out for delivery 🛵</b><span>Arriving in 20 min</span></div><div class="ma-promo" style="background:linear-gradient(135deg,#c2410c,#dc2626)"><b>Weekend combo 🎉</b>Biryani + drink at ₹249</div><div class="ma-card"><small>Table booking</small><b>Sat · 8:00 PM · 4 people</b><span>Confirmed ✓</span></div><div class="ma-nav"><span>⌂</span><span>♡</span><span>🛒</span><span>👤</span></div></div></div>
-          <div class="ma-floats" id="maFloats"><div class="ma-float f1"><i>🛵</i><div><b>Order #1042</b><small>Out for delivery · 20 min</small></div></div><div class="ma-float f2"><i>💳</i><div><b>Payment received</b><small>₹649 paid via UPI</small></div></div><div class="ma-float f3"><i>⭐</i><div><b>New 5-star review</b><small>“Best biryani in town!”</small></div></div></div>
+        <div class="pk-band-actions">
+          <a class="btn btn-primary" href="packages/">See all packages <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#contact" data-project="Website">Get a quote</a>
         </div>
       </div>
     </div>
@@ -1690,13 +1718,13 @@
           <h2>Apps we've built &amp; published</h2>
           <p>Proof of what we deliver: our own apps live on Google Play, and websites live on the web. Tap an app to explore it.</p>
           <div class="prod-stats">
-            <div><b>8+</b><span>apps on Google Play</span></div>
-            <div><b>2</b><span>live websites</span></div>
+            <div><b>9</b><span>apps on Google Play</span></div>
+            <div><b>3</b><span>live websites</span></div>
             <div><b>100%</b><span>built in-house</span></div>
           </div>
         </div>
         <div class="orbit-wrap reveal" aria-label="Our apps">
-          <div class="orbit"><div class="orbit-core"><div class="core-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1Zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6Zm3.8-4.4-2.9 2.8 2.9 2.8 2.9-1.7c.9-.5.9-1.8 0-2.3l-2.9-1.6Z"/></svg><b>8+</b><small>apps live</small></div></div><div class="orbit-ring"><button class="ob" style="--a:0deg" data-app="brainbuzz" aria-label="Show BrainBuzz: Daily Brain Games"><span><img src="assets/apps/brainbuzz.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:45deg" data-app="docora" aria-label="Show Docora: PDF Reader &amp; Editor"><span><img src="assets/apps/docora.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:90deg" data-app="curvify" aria-label="Show Curvify: Photo &amp; Video Editor"><span><img src="assets/apps/curvify.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:135deg" data-app="apnamood" aria-label="Show ApnaMood: Tracker"><span><img src="assets/apps/apnamood.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:180deg" data-app="apnaqr" aria-label="Show Apna QR: Bulk Scanner &amp; Maker"><span><img src="assets/apps/apnaqr.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:225deg" data-app="roman" aria-label="Show Roman Numeral Converter"><span><img src="assets/apps/roman.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:270deg" data-app="notezia" aria-label="Show NoteZia: Secure Notes Lock"><span><img src="assets/apps/notezia.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:315deg" data-app="radharani" aria-label="Show Radha Rani"><span><img src="assets/apps/radharani.jpg" alt="" width="64" height="64" loading="lazy"></span></button></div></div>
+          <div class="orbit"><div class="orbit-core"><div class="core-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1Zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6Zm3.8-4.4-2.9 2.8 2.9 2.8 2.9-1.7c.9-.5.9-1.8 0-2.3l-2.9-1.6Z"/></svg><b>9</b><small>apps live</small></div></div><div class="orbit-ring"><button class="ob" style="--a:0deg" data-app="brainbuzz" aria-label="Show BrainBuzz: Daily Brain Games"><span><img src="assets/apps/brainbuzz.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:40deg" data-app="docora" aria-label="Show Docora: PDF Reader &amp; Editor"><span><img src="assets/apps/docora.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:80deg" data-app="curvify" aria-label="Show Curvify: Photo &amp; Video Editor"><span><img src="assets/apps/curvify.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:120deg" data-app="apnamood" aria-label="Show ApnaMood: Tracker"><span><img src="assets/apps/apnamood.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:160deg" data-app="apnaqr" aria-label="Show Apna QR: Bulk Scanner &amp; Maker"><span><img src="assets/apps/apnaqr.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:200deg" data-app="roman" aria-label="Show Roman Numeral Converter"><span><img src="assets/apps/roman.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:240deg" data-app="notezia" aria-label="Show NoteZia: Secure Notes Lock"><span><img src="assets/apps/notezia.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:280deg" data-app="radharani" aria-label="Show Radha Rani"><span><img src="assets/apps/radharani.jpg" alt="" width="64" height="64" loading="lazy"></span></button><button class="ob" style="--a:320deg" data-app="radioorbit" aria-label="Show Radio Orbit: World FM Radio"><span><img src="assets/apps/radioorbit.jpg" alt="" width="64" height="64" loading="lazy"></span></button></div></div>
         </div>
       </div>
 
@@ -1708,6 +1736,12 @@
         <button data-filter="utility">Utilities</button>
       </div>
       <div class="apps">
+        <article class="app" id="app-radioorbit" data-cat="lifestyle" style="--ac:#7b3bf5">
+          <div class="app-top"><img class="app-ic" src="assets/apps/radioorbit.jpg" alt="" width="64" height="64" loading="lazy"><div><span class="app-cat">Music &amp; radio</span><span class="web-badge">Web + App</span></div></div>
+          <h3>Radio Orbit: World FM Radio</h3>
+          <p>Live FM and internet radio from around the world: stations by country, genre and mood, sleep timer and background play.</p>
+          <div class="app-links"><a class="wb" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">radioorbit.gtechvyapar.in ↗</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.radioorbit.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1Zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6Zm3.8-4.4-2.9 2.8 2.9 2.8 2.9-1.7c.9-.5.9-1.8 0-2.3l-2.9-1.6Z"/></svg>Google Play</a></div>
+        </article>
         <article class="app" id="app-brainbuzz" data-cat="creative" style="--ac:#7c3aed">
           <div class="app-top"><img class="app-ic" src="assets/apps/brainbuzz.jpg" alt="" width="64" height="64" loading="lazy"><div><span class="app-cat">Brain games</span><span class="web-badge">Web + App</span></div></div>
           <h3>BrainBuzz: Daily Brain Games</h3>
@@ -1770,7 +1804,7 @@
         <span class="kicker">Who's behind GtechVyapar</span>
         <h2>Hi, I'm [Your name].</h2>
         <p>I started GtechVyapar because [one line: why you started, e.g. most local businesses I know lose customers because they can't be found or booked online].</p>
-        <p>I've built and published 8 Android apps of my own and GymFlow, a gym management platform. Now I build websites and booking apps for salons, gyms, studios and restaurants.</p>
+        <p>I've built and published 9 Android apps of my own and GymMunim, a gym management platform. Now I build websites and booking apps for salons, gyms, studios and restaurants.</p>
         <p>Based in Bangalore, serving clients across India. You'll talk to me directly, from the first call to launch.</p>
         <a class="btn btn-primary" href="#contact">Book a free 15-min call →</a>
       </div>
@@ -1794,24 +1828,6 @@
     </div>
   </section>
 
-  <!-- WHY -->
-  <section id="why" style="padding-top:0">
-    <div class="wrap why">
-      <div class="reveal">
-        <span class="kicker">Why GtechVyapar</span>
-        <h2 style="font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:14px">Built around your users — not templates</h2>
-        <p style="font-size:17px;margin-bottom:26px">We've designed, built and published our own apps used by real people. We bring that same product experience to your business.</p>
-        <a class="btn btn-primary" href="#contact">Start your project →</a>
-      </div>
-      <div class="why-list">
-        <div class="why-item reveal"><h4>User-experience first</h4><p>Every screen is planned around how your customers think and act.</p></div>
-        <div class="why-item reveal"><h4>One team, all platforms</h4><p>Website, Android app and software from one team, so you never juggle vendors.</p></div>
-        <div class="why-item reveal"><h4>Proven track record</h4><p>8+ apps of our own live on Google Play.</p></div>
-        <div class="why-item reveal"><h4>Fixed, clear pricing</h4><p>Website packages from <span data-min-price>₹7,999</span>, agreed in writing. No hidden costs.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
@@ -1821,9 +1837,9 @@
       </div>
       <div class="faq reveal">
         <details><summary>Can you build a website like your samples for my business?</summary><p>Yes. Our photography, salon, restaurant and gym samples can be customised with your name, logo, photos, colours and features — or we can build something completely new from your requirement.</p></details>
-        <details><summary>Do you build both Android and iOS apps?</summary><p>Android is our core: we have 8 apps of our own live on Google Play. iOS apps are available on request, built cross-platform so you get both from one project. We publish them under your own account.</p></details>
-        <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymFlow for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
-        <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. Mobile apps and SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
+        <details><summary>Do you build both Android and iOS apps?</summary><p>Android is our core: we have 9 apps of our own live on Google Play. iOS apps are available on request, built cross-platform so you get both from one project. We publish them under your own account.</p></details>
+        <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymMunim for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
+        <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. GymMunim, our gym software, starts at ₹799 per month (₹7,990 per year), with the first month free and free setup by our team. Mobile apps and custom SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
         <details><summary>How fast can my website be ready?</summary><p>Our Basic website is ready in just 48 hours once we have your content (text, photos and logo). Professional websites typically take 2 to 3 weeks and Business Pro 4 weeks or more. See our <a href="packages/">website packages</a>.</p></details>
         <details><summary>Do you provide support after launch?</summary><p>Yes. Every website package includes free maintenance after launch. After that, an optional monthly care plan (from <span data-min-fee>₹799/month</span>) covers updates, backups, security and small fixes. New features are quoted separately.</p></details>
         <details><summary>How do payments work?</summary><p>Fixed price, agreed in writing before we start. You pay 50% in advance to book your start date and 50% before going live. Two rounds of revisions are included. UPI and bank transfer are accepted. See our <a href="terms/">terms</a>.</p></details>
@@ -1921,6 +1937,7 @@
       </div>
     </div>
     <nav aria-label="Footer">
+      <a href="#gymmunim">GymMunim</a>
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
       <a href="packages/">Packages</a>
@@ -1992,10 +2009,37 @@
     reveals.forEach(el => io.observe(el));
   } else reveals.forEach(el => el.classList.add("in"));
 
+  // GymMunim plans: Monthly / Yearly switch
+  (() => {
+    const box = document.querySelector(".gm-plans"); if (!box) return;
+    const btns = [...box.querySelectorAll(".gm-bill button")];
+    btns.forEach(b => b.addEventListener("click", () => {
+      box.dataset.billing = b.dataset.b;
+      btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+  })();
+
+  // GymMunim: the monitor shows dashboard, members and payments in turn; tabs pick one
+  (() => {
+    const box = document.querySelector(".gm-show"); if (!box) return;
+    const imgs = [...box.querySelectorAll(".gm-shots img")], tabs = [...box.querySelectorAll(".gm-tabs button")], url = box.querySelector(".gm-url");
+    const paths = ["dashboard", "members", "payments"];
+    let cur = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+    const show = i => {
+      cur = i;
+      imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+      tabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-pressed", k === i); });
+      if (url) url.textContent = "gymmunim.gtechvyapar.in/" + paths[i];
+    };
+    tabs.forEach((t, k) => t.addEventListener("click", () => { auto = false; show(k); }));
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+    setInterval(() => { if (auto && seen && !document.hidden) show((cur + 1) % imgs.length); }, 3500);
+  })();
+
   // Hero: show one sample website at a time — big window, small window and phone each show a different page of it
   (() => {
-    const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymflow.app/dashboard"];
-    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymflow.app/attendance"];
+    const bigUrls = ["photography-studio.site", "aura-salon.site", "masala-mint.restaurant", "gymmunim.gtechvyapar.in/dashboard"];
+    const smallUrls = ["photography-studio.site/portfolio", "aura-salon.site/services", "masala-mint.restaurant/menu", "gymmunim.gtechvyapar.in/members"];
     const [m1, m2] = document.querySelectorAll(".hero-visual .mock");
     const phone = document.querySelector(".hero-visual .phone-screen");
     if (!m1 || !m2 || !phone || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2096,10 +2140,10 @@
   (() => {
     const cf = document.querySelector(".cf"); if (!cf) return;
     const stage = cf.querySelector(".cf-stage"), slides = [...cf.querySelectorAll(".cf-slide")], tabs = [...cf.querySelectorAll(".cf-dots button")];
-    const n = slides.length; let cur = 0;
+    const n = slides.length; let cur = 0, last = Date.now();
     const fitH = () => { const h = slides[cur].offsetHeight; if (h) stage.style.setProperty("--cf-h", h + 40 + "px"); };
     const go = i => {
-      cur = (i + n) % n;
+      cur = (i + n) % n; last = Date.now();
       slides.forEach((s, k) => {
         let d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
         s.dataset.pos = Math.max(-2, Math.min(2, d));
@@ -2124,6 +2168,23 @@
     addEventListener("resize", fitH);
     addEventListener("load", fitH);
     go(0);
+    // Autoplay: next sample every 3 s while the carousel is on screen. Pauses while the mouse
+    // is over it or keyboard focus is inside it; the pause button stops it (off for reduced motion).
+    const pb = cf.querySelector(".cf-play");
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = false;
+    const setPlay = on => {
+      playing = on; last = Date.now();
+      if (pb) { pb.textContent = on ? "❚❚" : "▶"; pb.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow"); }
+    };
+    setPlay(playing);
+    pb?.addEventListener("click", () => setPlay(!playing));
+    cf.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; });
+    cf.addEventListener("pointerleave", () => { hover = false; last = Date.now(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = Date.now(); }, { threshold: .4 }).observe(cf);
+    setInterval(() => {
+      if (!playing || !seen || hover || document.hidden || cf.querySelector(":focus-visible:not(.cf-play)")) { last = Date.now(); return; }
+      if (Date.now() - last >= 3000) go(cur + 1);
+    }, 500);
   })();
 
   // Food sample: restaurant ⇄ café screenshots (auto-switches; buttons pick one)
