@@ -161,7 +161,7 @@
     .frame iframe{z-index:1}
 
     /* Trust strip */
-    .strip{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+    .strip{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
     .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
     .stat strong{display:block;font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
     .stat span{font-size:14px}
@@ -363,21 +363,23 @@
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
     /* ===== Ribbons ===== */
-    .tape{position:relative;padding:36px 0;overflow:hidden}
-    .tape-band{display:flex;overflow:hidden;white-space:nowrap;padding:16px 0;box-shadow:0 10px 30px rgba(15,23,42,.15)}
-    .tape-band.a{background:linear-gradient(90deg,#2563eb,#4f46e5);transform:rotate(-2deg) scale(1.03);position:relative;z-index:2}
-    .tape-band.b{background:var(--ink);transform:rotate(1.6deg) scale(1.03);margin-top:-46px;opacity:.95}
-    .tape-track{display:flex;flex:none;gap:0;animation:tape 32s linear infinite}
-    .tape-band.b .tape-track{animation-direction:reverse;animation-duration:40s}
-    .tape-track span{display:flex;align-items:center;gap:22px;padding-right:22px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase}
-    .tape-band.b .tape-track span{font-size:16px;color:#cbd5e1;font-weight:700}
-    .tape-track span::after{content:"✦";color:#fde047;font-size:16px}
+    .tape{position:relative;padding:32px 0;overflow:hidden;display:grid;gap:14px;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .tape-band{display:flex;overflow:hidden;white-space:nowrap;padding:6px 0}
+    .tape-track{display:flex;flex:none;animation:tape 38s linear infinite}
+    .tape-band.b .tape-track{animation-direction:reverse;animation-duration:46s}
+    .tape:hover .tape-track{animation-play-state:paused}
+    .tape-track span{display:inline-flex;align-items:center;gap:10px;margin-right:14px;padding:10px 20px 10px 10px;border-radius:999px;background:#fff;border:1px solid #e5e7f5;box-shadow:0 6px 18px rgba(79,70,229,.08);color:var(--ink);font-weight:700;font-size:16px}
+    .tape-track span i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff}
+    .tape-band.a .tape-track span i{background:linear-gradient(135deg,#2563eb,#7c3aed);border:0;color:#fff;font-size:16px}
+    .tape-band.b .tape-track span{background:#f8faff;box-shadow:none;color:var(--ink-2);font-weight:600;font-size:15px;padding:8px 18px 8px 8px}
+    .tape-band.b .tape-track span i{width:30px;height:30px;font-size:15px}
     @keyframes tape{to{transform:translateX(-100%)}}
 
     .corner{position:absolute;top:22px;right:-46px;z-index:3;width:190px;text-align:center;transform:rotate(45deg);background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 0;box-shadow:0 6px 16px rgba(239,68,68,.35)}
     .corner.teal{background:linear-gradient(90deg,#0ea5a4,#2563eb);box-shadow:0 6px 16px rgba(37,99,235,.35)}
     .case{position:relative}
-    @media (max-width:600px){.tape-track span{font-size:16px}.corner{top:16px;right:-52px;font-size:11px}}
+    @media (max-width:600px){.tape-track span{font-size:14px}.corner{top:16px;right:-52px;font-size:11px}}
     @media (prefers-reduced-motion:reduce){.tape-track{animation:none!important}}
 
     /* ===== Option 2 brand section ===== */
@@ -503,7 +505,8 @@
     body{background:#fff}
 
     /* --- Hero: white base, faint grid, gradient headline --- */
-    .hero{position:relative;overflow:hidden;padding:96px 0 88px;background:#fff}
+    .hero{position:relative;overflow:hidden;padding:96px 0;background:#fff}
+    @media (max-width:900px){.hero{padding:72px 0}}
     .hero::before{content:"";position:absolute;inset:0;background-image:var(--grid);background-size:52px 52px;
       mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);pointer-events:none}
     .hero .wrap{position:relative;z-index:1}
@@ -628,6 +631,9 @@
     .svx-phone{position:relative;z-index:2;width:150px;height:300px;margin-top:70px;border-radius:26px;background:#0b1220;padding:7px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotateY(-18deg) rotateX(8deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
     .svx-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
     .svx-phone.back{position:absolute;z-index:1;width:130px;height:260px;margin:0;left:calc(50% + 40px);top:60px;opacity:.85;transform:rotateY(-26deg) rotateX(8deg) translateZ(-80px)}
+    .svx-vis .svx-browser:has(+ .svx-phone.web){width:72%;margin-right:10%}
+    .svx-phone.web{position:absolute;z-index:3;width:112px;height:224px;margin:0;right:7%;top:58px;padding:5px;border-radius:22px;transform:rotateY(-14deg) rotateX(6deg)}
+    .svx-phone.web img{border-radius:17px}
     .svx-phone.ios{border-radius:32px;padding:6px}.svx-phone.ios img{border-radius:27px}
     .svx-panel:hover .svx-phone:not(.back){transform:rotateY(-6deg) rotateX(2deg) translateY(-8px)}
     .svx-care{position:relative;width:78%;display:grid;gap:10px;transform:rotateX(12deg) rotateY(-10deg);transition:transform .6s}
@@ -656,7 +662,7 @@
       .svx-tab.on,.svx-tab:hover{transform:none}
       .svx-stage{min-height:0}
     }
-    @media (max-width:600px){.svx-vis{height:240px}.svx-browser{width:90%}.svx-browser img{height:190px}.svx-phone{width:120px;height:240px;margin-top:60px}.svx-phone.back{width:104px;height:210px;left:calc(50% + 20px)}.svx-care{width:92%}.svx-care .row{font-size:13px;padding:9px 12px}.svx-txt{padding:22px}}
+    @media (max-width:600px){.svx-phone.web{width:84px;height:168px;top:60px;right:4%}.svx-vis{height:240px}.svx-browser{width:90%}.svx-browser img{height:190px}.svx-phone{width:120px;height:240px;margin-top:60px}.svx-phone.back{width:104px;height:210px;left:calc(50% + 20px)}.svx-care{width:92%}.svx-care .row{font-size:13px;padding:9px 12px}.svx-txt{padding:22px}}
     @media (prefers-reduced-motion:reduce){.svx-panel.on{animation:none}.svx-bar{display:none}}
 
     /* ===== Brand section: 3D ===== */
@@ -800,7 +806,7 @@
     @media (prefers-reduced-motion:reduce){.pkb-l{animation:none;--gap:40px;--lbl:1}#packages .pk3d .pk-mini.featured{animation:none}.pk-3d-bg *{animation:none!important}}
 
     /* ===== Work: live sites (3D floating cards) ===== */
-    .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
     .lv{position:relative;border-radius:22px;background:#fff;border:1px solid #e8eaf6;box-shadow:0 20px 60px rgba(79,70,229,.12);overflow:hidden;display:flex;flex-direction:column}
     .lv-shot{position:relative;display:block;height:280px;perspective:1100px;overflow:hidden;
       background:radial-gradient(300px 160px at 20% 0%,rgba(255,255,255,.35),transparent 60%),linear-gradient(135deg,var(--a1),var(--a2))}
@@ -809,7 +815,7 @@
     .lv-browser .bar,.cf-browser .bar{height:26px;background:#f1f5f9;display:flex;align-items:center;gap:5px;padding:0 10px}
     .lv-browser .bar i,.cf-browser .bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
     .lv-browser .bar span,.cf-browser .bar span{margin-left:8px;font-size:10.5px;color:var(--muted);background:#fff;border-radius:5px;padding:1px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .lv-browser img{display:block;width:100%;height:300px;object-fit:cover;object-position:top}
+    .lv-browser img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
     .lv:hover .lv-browser{transform:rotateX(4deg) rotateY(0) translateY(-10px)}
     .lv-live{position:absolute;top:14px;left:14px;z-index:2;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.95);color:#dc2626;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
     .lv-live i{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:livep 1.6s infinite}
@@ -1187,6 +1193,35 @@
     .gm-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;margin-bottom:22px}
     .gm-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
     .gm-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .gm-plans{max-width:560px;margin-bottom:24px}
+    .gm-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#eef2ff;border:1px solid #e0e7ff;margin-bottom:14px}
+    .gm-bill button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:7px 16px;background:transparent;color:var(--ink-2);cursor:pointer}
+    .gm-bill button em{font-style:normal;font-size:11.5px;font-weight:700;color:#047857;background:#d1fae5;border-radius:999px;padding:2px 7px;margin-left:4px}
+    .gm-bill button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(79,70,229,.15)}
+    .gm-bill button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+    .gm-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .gm-plan{position:relative;background:#fff;border:1px solid #e0e7ff;border-radius:18px;padding:18px 20px;box-shadow:0 10px 28px rgba(79,70,229,.08)}
+    .gm-plan.pop{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2563eb,#7c3aed) border-box;box-shadow:0 16px 36px rgba(79,70,229,.18)}
+    .gm-flag{position:absolute;top:-12px;right:16px;box-shadow:0 6px 14px rgba(79,70,229,.35);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:999px;padding:3px 10px}
+    .gm-plan h3{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+    .gm-amt{margin:0 0 12px}
+    .gm-amt span{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .gm-amt small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
+    .gm-plans .y,.gm-plans[data-billing="y"] .m{display:none}
+    .gm-plans[data-billing="y"] .y{display:inline}
+    .gm-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+    .gm-plan li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink-2)}
+    .gm-plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e0e7ff;color:#4338ca;font-size:11px;font-weight:800}
+    .gm-free{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 14px 30px rgba(16,185,129,.3)}
+    .gm-free i{flex:none;font-style:normal;font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.2)}
+    .gm-free strong{display:block;font-size:17px;font-weight:800;line-height:1.3}
+    .gm-free span{display:block;font-size:14.5px;font-weight:600;opacity:.95;margin-top:2px}
+    .gm-free b{background:#fde047;color:#065f46;border-radius:6px;padding:0 6px;font-weight:800}
+    .gm-free-pill{display:inline-block;margin:-4px 0 12px;font-size:12.5px;font-weight:800;color:#047857;background:#d1fae5;border:1px dashed #34d399;border-radius:999px;padding:3px 10px}
+    .gm-plans-note{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0}
+    .gm-plans-note span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#047857}
+    .gm-plans-note span::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#d1fae5;font-size:11px;font-weight:800}
+    @media (max-width:480px){.gm-plan-grid{grid-template-columns:1fr}}
     .gm-show{position:relative;padding:40px 0 64px}
     .gm-glow{position:absolute;inset:6% 4% 14%;background:radial-gradient(closest-side,rgba(37,99,235,.28),rgba(124,58,237,.16) 55%,transparent);filter:blur(30px);z-index:0}
     .gm-monitor{position:relative;z-index:1;width:92%}
@@ -1223,7 +1258,6 @@
     @media (max-width:1024px){.gm-feats{grid-template-columns:repeat(2,1fr)}}
     @media (max-width:900px){.gm-grid{grid-template-columns:1fr;gap:40px}}
     @media (max-width:600px){.gm-feats{grid-template-columns:1fr}.gm-chip{display:none}.gm-mob{width:30%;bottom:40px}.gm-tabs button{padding:6px 10px;font-size:12px}}
-    .pk-short{padding:40px 0}
     .pk-band{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:linear-gradient(135deg,#eff4ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:20px;padding:32px 36px}
     .pk-band h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px}
     .pk-band p{font-size:16px;max-width:560px}
@@ -1336,17 +1370,17 @@
   <!-- STATS -->
   <div class="strip">
     <div class="wrap">
-      <div class="stat"><strong>9 apps · 2 sites</strong><span>Live on Google Play &amp; the web</span></div>
+      <div class="stat"><strong>9 apps · 4 sites</strong><span>Live on Google Play &amp; the web</span></div>
       <div class="stat"><strong>Web + Android</strong><span>One team · iOS on request</span></div>
-      <div class="stat"><strong>GymMunim SaaS</strong><span>Ready-made gym software</span></div>
+      <div class="stat"><strong>GymMunim SaaS</strong><span>Gym software from ₹799/month · free setup</span></div>
       <div class="stat"><strong>24 hours</strong><span>Reply to every enquiry</span></div>
     </div>
   </div>
 
   <!-- RIBBON -->
   <div class="tape" aria-hidden="true">
-    <div class="tape-band a"><div class="tape-track"><span>Business Websites</span><span>Android Apps</span><span>Booking Apps</span><span>SaaS Solutions</span><span>UI / UX Design</span><span>Gym Software</span><span>Photography Websites</span><span>E-commerce</span></div><div class="tape-track" aria-hidden="true"><span>Business Websites</span><span>Android Apps</span><span>Booking Apps</span><span>SaaS Solutions</span><span>UI / UX Design</span><span>Gym Software</span><span>Photography Websites</span><span>E-commerce</span></div></div>
-    <div class="tape-band b"><div class="tape-track"><span>Salons &amp; Spas</span><span>Gyms</span><span>Studios</span><span>Restaurants</span><span>Cafés</span><span>Photographers</span><span>Fitness Coaches</span><span>Beauty Studios</span></div><div class="tape-track" aria-hidden="true"><span>Salons &amp; Spas</span><span>Gyms</span><span>Studios</span><span>Restaurants</span><span>Cafés</span><span>Photographers</span><span>Fitness Coaches</span><span>Beauty Studios</span></div></div>
+    <div class="tape-band a"><div class="tape-track"><span><i>💻</i>Business Websites</span><span><i>📱</i>Android Apps</span><span><i>📅</i>Booking Apps</span><span><i>☁️</i>SaaS Solutions</span><span><i>🎨</i>UI / UX Design</span><span><i>🏋️</i>Gym Software</span><span><i>📸</i>Photography Websites</span><span><i>🛒</i>E-commerce</span></div><div class="tape-track"><span><i>💻</i>Business Websites</span><span><i>📱</i>Android Apps</span><span><i>📅</i>Booking Apps</span><span><i>☁️</i>SaaS Solutions</span><span><i>🎨</i>UI / UX Design</span><span><i>🏋️</i>Gym Software</span><span><i>📸</i>Photography Websites</span><span><i>🛒</i>E-commerce</span></div></div>
+    <div class="tape-band b"><div class="tape-track"><span><i>💇</i>Salons &amp; Spas</span><span><i>💪</i>Gyms</span><span><i>🎬</i>Studios</span><span><i>🍽️</i>Restaurants</span><span><i>☕</i>Cafés</span><span><i>📷</i>Photographers</span><span><i>🧘</i>Fitness Coaches</span><span><i>💅</i>Beauty Studios</span></div><div class="tape-track"><span><i>💇</i>Salons &amp; Spas</span><span><i>💪</i>Gyms</span><span><i>🎬</i>Studios</span><span><i>🍽️</i>Restaurants</span><span><i>☕</i>Cafés</span><span><i>📷</i>Photographers</span><span><i>🧘</i>Fitness Coaches</span><span><i>💅</i>Beauty Studios</span></div></div>
   </div>
 
   <!-- ABOUT GYMMUNIM: our own gym management software -->
@@ -1365,9 +1399,29 @@
           <div class="gm-hooks" aria-label="Questions GymMunim answers">
             <span>Aapka gym kitna kama raha hai?</span><span>Kaun fees bhool gaya?</span><span>Gym mein paisa chhupa hai.</span>
           </div>
-          <div class="gm-status">Launching soon · now taking our first pilot gyms</div>
+          <div class="gm-plans" data-billing="m">
+            <div class="gm-free"><i aria-hidden="true">🎁</i><div><strong>Start <b>FREE</b>: your first month costs nothing</strong><span><b>FREE</b> setup, done for you by the GtechVyapar team</span></div></div>
+            <div class="gm-bill" role="group" aria-label="Choose billing">
+              <button type="button" data-b="m" aria-pressed="true">Monthly</button><button type="button" data-b="y" aria-pressed="false">Yearly <em>save 2 months</em></button>
+            </div>
+            <div class="gm-plan-grid">
+            <div class="gm-plan">
+              <h3>Basic</h3>
+              <p class="gm-amt"><span class="m">₹799<small>/month</small></span><span class="y">₹7,990<small>/year</small></span></p>
+              <span class="gm-free-pill">1st month FREE</span>
+              <ul><li>Up to 150 gym members</li><li>1 branch</li><li>3 staff logins</li></ul>
+            </div>
+            <div class="gm-plan pop"><span class="gm-flag">★ Recommended</span>
+              <h3>Pro</h3>
+              <p class="gm-amt"><span class="m">₹999<small>/month</small></span><span class="y">₹9,990<small>/year</small></span></p>
+              <span class="gm-free-pill">1st month FREE</span>
+              <ul><li>Up to 300 gym members</li><li>3 branches</li><li>10 staff logins</li></ul>
+            </div>
+            </div>
+          </div>
           <div class="gm-actions">
             <a class="btn btn-primary" href="#contact" data-project="Gym management SaaS">Book a free GymMunim demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="https://gymmunim.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Visit gymmunim.gtechvyapar.in ↗</a>
             <a class="btn btn-wa" href="#contact" data-wa="Hi GtechVyapar! I run a gym and would like to know more about GymMunim." data-wa-only hidden>Ask on WhatsApp</a>
           </div>
         </div>
@@ -1430,7 +1484,7 @@
 
         <div class="svx-stage">
           <article class="svx-panel on" role="tabpanel" id="svx-p1" aria-labelledby="svx-t1" style="--g1:#2563eb;--g2:#7c3aed">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>masala-mint.restaurant</span></div><img src="assets/food-business-desktop.jpg" alt="Food business sample website" loading="lazy" decoding="async"></div><span class="svx-badge">Ready in 48 hours</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>masala-mint.restaurant</span></div><img src="assets/restaurant-desktop.jpg" alt="Masala &amp; Mint sample restaurant website home page" loading="lazy" decoding="async"></div><div class="svx-phone web"><img src="assets/food-restaurant-mobile.jpg" alt="The same restaurant website on a phone" loading="lazy" decoding="async"></div><span class="svx-badge">Ready in 48 hours</span></div>
             <div class="svx-txt">
               <h3>Business Websites</h3>
               <p>Fast, modern, mobile-friendly websites that turn visitors into enquiries — for restaurants, cafés, bakeries, salons, gyms and studios. From <span data-min-price>₹7,999</span>.</p>
@@ -1457,7 +1511,7 @@
             </div>
           </article>
           <article class="svx-panel" role="tabpanel" id="svx-p4" aria-labelledby="svx-t4" style="--g1:#f59e0b;--g2:#ec4899">
-            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · ready-made</span></div>
+            <div class="svx-vis"><div class="svx-browser"><div class="bar"><i></i><i></i><i></i><span>gymmunim.gtechvyapar.in/dashboard</span></div><img src="assets/gymmunim-desktop-dashboard.jpg" alt="GymMunim gym software dashboard" loading="lazy" decoding="async"></div><span class="svx-badge">GymMunim · from ₹799/month</span></div>
             <div class="svx-txt">
               <h3>SaaS Solutions</h3>
               <p>Ready-to-use and custom cloud software — members, billing, bookings and dashboards.</p>
@@ -1545,6 +1599,21 @@
             </div>
           </div>
         </article>
+        <article class="lv reveal" style="--a1:#7b3bf5;--a2:#db2777">
+          <a class="lv-shot" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer" aria-label="Open radioorbit.gtechvyapar.in">
+            <div class="lv-browser"><div class="bar"><i></i><i></i><i></i><span>radioorbit.gtechvyapar.in</span></div><img src="assets/radioorbit-desktop.jpg" alt="Radio Orbit website home page: live FM and online radio stations from around the world" loading="lazy" decoding="async"></div>
+            <span class="lv-live"><i></i>LIVE</span>
+          </a>
+          <div class="lv-body">
+            <div class="tagrow"><span class="tag">Website + Android app</span><span class="tag alt">Music &amp; radio</span></div>
+            <h3>Radio Orbit: FM Radio Online</h3>
+            <p>50,000+ live FM and online radio stations from 200+ countries, free in the browser with no sign-up — plus an app for Android, Android TV and Android Auto.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Visit Radio Orbit ↗</a>
+              <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.radioorbit.app" target="_blank" rel="noopener noreferrer">▶ Google Play ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
 
       <div class="head center reveal" style="margin-top:56px">
@@ -1591,8 +1660,8 @@
             <div class="cf-info">
               <div class="tagrow"><span class="tag">SaaS</span><span class="tag alt">Gym &amp; Fitness</span></div>
               <h3>GymMunim — Gym Management SaaS</h3>
-              <p>A complete web platform to run your gym — manage members, plans and payments from one simple dashboard.</p>
-              <div class="actions"><a class="btn btn-primary" href="https://gtech10926.github.io/gymProduct-sample/login/" target="_blank" rel="noopener noreferrer">Try live demo ↗</a><a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">I want this →</a></div><p class="demo-note">No sign-up needed: on the demo sign-in screen, choose a sample account (gym owner, front desk staff or admin).</p>
+              <p>A complete web platform to run your gym — manage members, plans and payments from one simple dashboard. Plans from ₹799 per month, first month free, and free setup by our team.</p>
+              <div class="actions"><a class="btn btn-primary" href="https://gymmunim.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">Open GymMunim ↗</a><a class="btn btn-outline" href="#contact" data-project="Gym management SaaS">I want this →</a></div>
             </div>
           </article>
           <article class="cf-slide" data-i="3" style="--a1:#78716c;--a2:#ca8a04" aria-roledescription="slide" aria-label="4 of 4: Photography Studio Website">
@@ -1650,7 +1719,7 @@
           <p>Proof of what we deliver: our own apps live on Google Play, and websites live on the web. Tap an app to explore it.</p>
           <div class="prod-stats">
             <div><b>9</b><span>apps on Google Play</span></div>
-            <div><b>2</b><span>live websites</span></div>
+            <div><b>3</b><span>live websites</span></div>
             <div><b>100%</b><span>built in-house</span></div>
           </div>
         </div>
@@ -1668,10 +1737,10 @@
       </div>
       <div class="apps">
         <article class="app" id="app-radioorbit" data-cat="lifestyle" style="--ac:#7b3bf5">
-          <div class="app-top"><img class="app-ic" src="assets/apps/radioorbit.jpg" alt="" width="64" height="64" loading="lazy"><div><span class="app-cat">Music &amp; radio</span><span class="web-badge">New</span></div></div>
+          <div class="app-top"><img class="app-ic" src="assets/apps/radioorbit.jpg" alt="" width="64" height="64" loading="lazy"><div><span class="app-cat">Music &amp; radio</span><span class="web-badge">Web + App</span></div></div>
           <h3>Radio Orbit: World FM Radio</h3>
           <p>Live FM and internet radio from around the world: stations by country, genre and mood, sleep timer and background play.</p>
-          <div class="app-links"><a class="gp" href="https://play.google.com/store/apps/details?id=com.radioorbit.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1Zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6Zm3.8-4.4-2.9 2.8 2.9 2.8 2.9-1.7c.9-.5.9-1.8 0-2.3l-2.9-1.6Z"/></svg>Google Play</a></div>
+          <div class="app-links"><a class="wb" href="https://radioorbit.gtechvyapar.in/" target="_blank" rel="noopener noreferrer">radioorbit.gtechvyapar.in ↗</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.radioorbit.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5-10-9.5Zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1Zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6Zm3.8-4.4-2.9 2.8 2.9 2.8 2.9-1.7c.9-.5.9-1.8 0-2.3l-2.9-1.6Z"/></svg>Google Play</a></div>
         </article>
         <article class="app" id="app-brainbuzz" data-cat="creative" style="--ac:#7c3aed">
           <div class="app-top"><img class="app-ic" src="assets/apps/brainbuzz.jpg" alt="" width="64" height="64" loading="lazy"><div><span class="app-cat">Brain games</span><span class="web-badge">Web + App</span></div></div>
@@ -1770,7 +1839,7 @@
         <details><summary>Can you build a website like your samples for my business?</summary><p>Yes. Our photography, salon, restaurant and gym samples can be customised with your name, logo, photos, colours and features — or we can build something completely new from your requirement.</p></details>
         <details><summary>Do you build both Android and iOS apps?</summary><p>Android is our core: we have 9 apps of our own live on Google Play. iOS apps are available on request, built cross-platform so you get both from one project. We publish them under your own account.</p></details>
         <details><summary>What is your SaaS offering?</summary><p>SaaS is ready-to-use online software for your business — like GymMunim for gym management. You get your own branded system without building from scratch. We also build custom SaaS on request.</p></details>
-        <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. Mobile apps and SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
+        <details><summary>How much does a project cost?</summary><p>Business websites start from <span data-min-price>₹7,999</span> — see our <a href="packages/">website packages</a> for exact prices. GymMunim, our gym software, starts at ₹799 per month (₹7,990 per year), with the first month free and free setup by our team. Mobile apps and custom SaaS are quoted based on your requirement: share it through the form below and we'll send you a clear quote.</p></details>
         <details><summary>How fast can my website be ready?</summary><p>Our Basic website is ready in just 48 hours once we have your content (text, photos and logo). Professional websites typically take 2 to 3 weeks and Business Pro 4 weeks or more. See our <a href="packages/">website packages</a>.</p></details>
         <details><summary>Do you provide support after launch?</summary><p>Yes. Every website package includes free maintenance after launch. After that, an optional monthly care plan (from <span data-min-fee>₹799/month</span>) covers updates, backups, security and small fixes. New features are quoted separately.</p></details>
         <details><summary>How do payments work?</summary><p>Fixed price, agreed in writing before we start. You pay 50% in advance to book your start date and 50% before going live. Two rounds of revisions are included. UPI and bank transfer are accepted. See our <a href="terms/">terms</a>.</p></details>
@@ -1939,6 +2008,16 @@
     }), { threshold: .1, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach(el => io.observe(el));
   } else reveals.forEach(el => el.classList.add("in"));
+
+  // GymMunim plans: Monthly / Yearly switch
+  (() => {
+    const box = document.querySelector(".gm-plans"); if (!box) return;
+    const btns = [...box.querySelectorAll(".gm-bill button")];
+    btns.forEach(b => b.addEventListener("click", () => {
+      box.dataset.billing = b.dataset.b;
+      btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+  })();
 
   // GymMunim: the monitor shows dashboard, members and payments in turn; tabs pick one
   (() => {
